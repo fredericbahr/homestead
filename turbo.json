@@ -4,6 +4,7 @@
   "tasks": {
     "build": {
       "outputs": ["dist/**"],
+      "env": ["PUBLIC_EMAILJS_*"],
       "dependsOn": ["^build"],
       "cache": true
     },

@@ -12,7 +12,7 @@ import { isInSitemap } from "./src/lib/sitemap.ts";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://fredericbahr.github.io/",
+  site: "https://fredericbahr.github.io",
   // Astro 7 defaults to "jsx", which strips whitespace between inline elements
   // and would glue words in the copy together. Keep the Astro 6 behavior.
   compressHTML: true,

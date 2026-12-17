@@ -1,0 +1,56 @@
+# Builds apps/portfolio and pushes it to fredericbahr/fredericbahr.github.io,
+# which GitHub Pages serves at https://fredericbahr.github.io.
+# Set up the secrets with scripts/setup-portfolio-deploy.sh.
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/portfolio/**
+      - package-lock.json
+      - .github/workflows/deploy-portfolio.yml
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits instead of cancelling a half-pushed deploy.
+concurrency:
+  group: deploy-portfolio
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npx turbo run build --filter=portfolio
+        env:
+          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.PUBLIC_EMAILJS_PUBLIC_KEY }}
+          PUBLIC_EMAILJS_SERVICE_ID: ${{ secrets.PUBLIC_EMAILJS_SERVICE_ID }}
+          PUBLIC_EMAILJS_TEMPLATE_ID: ${{ secrets.PUBLIC_EMAILJS_TEMPLATE_ID }}
+
+      # The deploy key has write access to fredericbahr.github.io only.
+      # The action adds .nojekyll, so GitHub Pages serves the _astro folder.
+      - name: Push to fredericbahr.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.PORTFOLIO_DEPLOY_KEY }}
+          external_repository: fredericbahr/fredericbahr.github.io
+          publish_branch: main
+          publish_dir: apps/portfolio/dist
+          # Pages does not serve the precompressed copies, so leave them out.
+          exclude_assets: ".github,**/*.br,**/*.gz,**/*.zst"
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          full_commit_message: "deploy: ${{ github.event.head_commit.message || 'manual deploy' }} (${{ github.sha }})"
