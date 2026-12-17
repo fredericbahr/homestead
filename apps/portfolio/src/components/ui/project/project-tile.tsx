@@ -1,14 +1,8 @@
-import type { LanguageProp } from "@i18n/ui";
-import { getTranslations } from "@i18n/utils";
+import type { LanguageProp } from "@i18n/ui.ts";
+import { getTranslations } from "@i18n/utils.ts";
+import type { ProjectBackgroundType, ProjectLinks } from "@lib/projects.ts";
 import clsx from "clsx";
 import type React from "react";
-
-export type ProjectBackgroundType = "none" | "lines" | "contour";
-
-export interface ProjectLinks {
-  github?: string;
-  website?: string;
-}
 
 interface ProjectTileProps extends LanguageProp, Omit<React.HTMLAttributes<HTMLDivElement>, "lang"> {
   backgroundType?: ProjectBackgroundType;
@@ -28,7 +22,7 @@ export const ProjectTile = ({
   url,
   backgroundType = "none",
   links,
-  lang = "de",
+  lang,
   className,
   ...props
 }: ProjectTileProps) => {
@@ -66,7 +60,7 @@ export const ProjectTile = ({
               href={links.website}
               rel="noopener"
               target="_blank"
-              title={t("project.tooltip.website")}
+              title={t("projects.tooltip.website")}
             >
               <i className="ph ph-link" />
             </a>
@@ -78,7 +72,7 @@ export const ProjectTile = ({
               href={links.github}
               rel="noopener"
               target="_blank"
-              title={t("project.tooltip.github")}
+              title={t("projects.tooltip.github")}
             >
               <i className="ph ph-github-logo" />
             </a>

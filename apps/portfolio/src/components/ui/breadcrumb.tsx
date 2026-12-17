@@ -1,4 +1,4 @@
-import { cn } from "@lib/utils";
+import { cn } from "@lib/utils.ts";
 import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react";
 import { Slot } from "radix-ui";
 import type * as React from "react";

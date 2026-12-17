@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import { Deycrpt } from "@components/ui/decrypt";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
-import { getLangFromUrl, getTranslations } from "@i18n/utils";
+import { getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
 import portrait from "../assets/portrait.jpg";
 import { DencryptButton } from "./ui/button-deycrpt";
 
 const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
+const translatePath = getTranslatedPath(lang);
 ---
 
 <div class="flex flex-col lg:flex-row gap-12 w-full justify-center mt-14 md:mt-24">
@@ -22,12 +23,12 @@ const t = getTranslations(lang);
 
     <Text class="text-lg lg:text-xl max-w-3xl"> {t("hero.description")} </Text>
 
-    <a href="/contact">
+    <a href={translatePath("/contact")}>
       <DencryptButton className="self-center lg:self-start" label={t("hero.contact")} client:load />
     </a>
   </Stack>
 
   <div class="lg:min-w-100 self-center">
-    <Image class="w-70 h-auto object-contain rounded-xl" src={portrait} alt="Portait von Frederic Bahr." />
+    <Image class="w-70 h-auto object-contain rounded-xl" src={portrait} alt={t("hero.portraitAlt")} />
   </div>
 </div>

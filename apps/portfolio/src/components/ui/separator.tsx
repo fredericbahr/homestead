@@ -1,4 +1,4 @@
-import { cn } from "@lib/utils";
+import { cn } from "@lib/utils.ts";
 import { Separator as SeparatorPrimitive } from "radix-ui";
 import type * as React from "react";
 

@@ -1,0 +1,62 @@
+---
+import { type Language, languageChoiceStorageKey, locales } from "@i18n/ui";
+import { getAlternatePaths, getLangFromUrl, getTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const paths = getAlternatePaths(Astro.url);
+const suggestions: Language[] = locales.filter((l) => l !== lang);
+---
+
+<!-- One hidden banner per other language, each written in the language it suggests. The script shows at most one. -->
+<div data-language-suggestions data-storage-key={languageChoiceStorageKey} data-page-lang={lang}>
+  {suggestions.map((l) => {
+      const t = getTranslations(l);
+      return (
+        <section
+          aria-label={t("language.select")}
+          class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 flex items-center gap-4 rounded-md border-2 border-primary bg-white px-4 py-3 text-sm shadow-lg dark:bg-gray-800"
+          data-suggest-lang={l}
+          hidden
+          lang={l}
+        >
+          <span>{t("language.suggestion")}</span>
+          <a class="font-semibold text-primary" data-language-choice data-no-swup href={paths[l]} hreflang={l}>
+            {t("language.switch")}
+          </a>
+          <button aria-label={t("language.dismiss")} class="hover:cursor-pointer" data-language-dismiss type="button">
+            <i class="ph ph-x" />
+          </button>
+        </section>
+      );
+    })}
+</div>
+
+<script>
+  import { locales } from "@i18n/ui";
+
+  const root = document.querySelector<HTMLElement>("[data-language-suggestions]");
+  const storageKey = root?.dataset.storageKey;
+
+  if (root && storageKey && !sessionStorage.getItem(storageKey)) {
+    const pageLang = root.dataset.pageLang;
+    // The visitor's most preferred language that the site supports.
+    const preferred = navigator.languages
+      .map((tag) => tag.split("-")[0])
+      .find((l): l is (typeof locales)[number] => (locales as string[]).includes(l ?? ""));
+    const banner =
+      preferred && preferred !== pageLang
+        ? root.querySelector<HTMLElement>(`[data-suggest-lang="${preferred}"]`)
+        : null;
+
+    if (banner) {
+      const remember = () => sessionStorage.setItem(storageKey, "true");
+
+      banner.hidden = false;
+      banner.querySelector("[data-language-choice]")?.addEventListener("click", remember);
+      banner.querySelector("[data-language-dismiss]")?.addEventListener("click", () => {
+        remember();
+        banner.hidden = true;
+      });
+    }
+  }
+</script>

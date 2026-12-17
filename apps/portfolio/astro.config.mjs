@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import compressor from "astro-compressor";
 import robotsTxt from "astro-robots-txt";
+import { defaultLang, languageTags, locales } from "./src/i18n/ui.ts";
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,10 +18,16 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react(), sitemap(), swup({ progress: true, smoothScrolling: false }), compressor(), robotsTxt()],
+  integrations: [
+    react(),
+    sitemap({ i18n: { defaultLocale: defaultLang, locales: languageTags } }),
+    swup({ progress: true, smoothScrolling: false }),
+    compressor(),
+    robotsTxt(),
+  ],
   i18n: {
-    locales: ["de", "en"],
-    defaultLocale: "de",
+    locales,
+    defaultLocale: defaultLang,
     routing: {
       prefixDefaultLocale: false,
     },

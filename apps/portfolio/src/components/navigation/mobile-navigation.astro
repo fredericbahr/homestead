@@ -1,63 +1,67 @@
 ---
+import { LanguagePicker } from "@components/ui/language-picker";
 import { ModeToggle } from "@components/ui/mode-toggle";
 import { Separator } from "@components/ui/separator";
 
-import { getLangFromUrl } from "@i18n/utils";
+import { getAlternatePaths, getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+const translatePath = getTranslatedPath(lang);
+const paths = getAlternatePaths(Astro.url);
 ---
 
 <nav class="flex flex-col gap-4 mt-2" style="counter-reset: navitem 0;">
   <ol class="flex flex-col gap-3 list-none text-lg">
     <li style="counter-increment: navitem 1;">
       <a
-        href="/#about"
+        href={translatePath("/#about")}
         class="relative hover:text-primary hover:no-underline
                before:content-['0'counter(navitem)'.']
                before:mr-2
                before:text-xs
                before:text-primary"
       >
-        Über mich
+        {t("nav.about")}
       </a>
     </li>
 
     <li style="counter-increment: navitem 1;">
       <a
-        href="/#experience"
+        href={translatePath("/#experience")}
         class="relative hover:text-primary hover:no-underline
                before:content-['0'counter(navitem)'.']
                before:mr-2
                before:text-xs
                before:text-primary"
       >
-        Erfahrung
+        {t("nav.experience")}
       </a>
     </li>
 
     <li style="counter-increment: navitem 1;">
       <a
-        href="/#projects"
+        href={translatePath("/#projects")}
         class="relative hover:text-primary hover:no-underline
                before:content-['0'counter(navitem)'.']
                before:mr-2
                before:text-xs
                before:text-primary"
       >
-        Projekte
+        {t("nav.projects")}
       </a>
     </li>
 
     <li style="counter-increment: navitem 1;">
       <a
-        href="/contact"
+        href={translatePath("/contact")}
         class="relative hover:text-primary hover:no-underline
                before:content-['0'counter(navitem)'.']
                before:mr-2
                before:text-xs
                before:text-primary"
       >
-        Kontakt
+        {t("nav.contact")}
       </a>
     </li>
   </ol>
@@ -66,6 +70,7 @@ const lang = getLangFromUrl(Astro.url);
 
   <!-- Bottom controls -->
   <div class="flex flex-row items-center justify-start gap-8">
+    <LanguagePicker client:idle lang={lang} paths={paths} />
     <ModeToggle client:idle lang={lang} />
   </div>
 </nav>

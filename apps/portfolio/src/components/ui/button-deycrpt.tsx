@@ -1,4 +1,4 @@
-import { cn } from "@lib/utils";
+import { cn } from "@lib/utils.ts";
 import { useEffect } from "react";
 import { useDencrypt } from "use-dencrypt-effect";
 
