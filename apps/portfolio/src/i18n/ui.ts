@@ -104,6 +104,11 @@ const de = {
   "contact.invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
   "contact.honeypot": "Dieses Feld leer lassen",
 
+  "notFound.heading": "Seite nicht gefunden",
+  "notFound.text":
+    "Diese Seite gibt es nicht oder nicht mehr. Vielleicht hat sich ein Tippfehler in die Adresse geschlichen.",
+  "notFound.home": "Zur Startseite",
+
   "footer.binaryAlt": "Binär",
   "footer.impressum": "Impressum",
   "footer.datenschutz": "Datenschutz",
@@ -191,6 +196,10 @@ export const ui: Record<Language, Record<UiKey, string>> = {
     "contact.required": "Please fill in this field.",
     "contact.invalidEmail": "Please enter a valid email address.",
     "contact.honeypot": "Leave this field empty",
+
+    "notFound.heading": "Page not found",
+    "notFound.text": "This page doesn't exist, or not anymore. Maybe a typo slipped into the address.",
+    "notFound.home": "Back to the home page",
 
     "footer.binaryAlt": "Binary",
     "footer.impressum": "Legal notice",

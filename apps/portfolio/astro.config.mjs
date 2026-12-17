@@ -8,7 +8,7 @@ import { defineConfig, envField, fontProviders } from "astro/config";
 import compressor from "astro-compressor";
 import robotsTxt from "astro-robots-txt";
 import { defaultLang, languageTags, locales } from "./src/i18n/ui.ts";
-import { isLegalPath } from "./src/lib/legal.ts";
+import { isInSitemap } from "./src/lib/sitemap.ts";
 
 // https://astro.build/config
 export default defineConfig({
@@ -44,7 +44,7 @@ export default defineConfig({
     react(),
     sitemap({
       i18n: { defaultLocale: defaultLang, locales: languageTags },
-      filter: (page) => !isLegalPath(new URL(page).pathname),
+      filter: (page) => isInSitemap(new URL(page).pathname),
     }),
     swup({ progress: true, smoothScrolling: false }),
     compressor(),

@@ -1,0 +1,17 @@
+---
+import NotFoundPage from "@components/pages/not-found-page.astro";
+---
+
+<NotFoundPage>
+  <!--
+    GitHub Pages serves this page for every missing path, English ones included.
+    For /en/… it hands over to the English 404, which restores the address the visitor typed.
+  -->
+  <script is:inline slot="head">
+    if (/^\/en(\/|$)/.test(location.pathname)) {
+      // Same key as in en/404.astro.
+      sessionStorage.setItem("not-found-request", location.pathname + location.search + location.hash);
+      location.replace("/en/404/");
+    }
+  </script>
+</NotFoundPage>
