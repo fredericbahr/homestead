@@ -9,6 +9,9 @@ import robotsTxt from "astro-robots-txt";
 export default defineConfig({
   site: "https://buchstabenfeder.de",
   trailingSlash: "never",
+  // Astro 7 defaults to "jsx", which strips whitespace between inline elements
+  // and would glue words in the copy together. Keep the Astro 6 behavior.
+  compressHTML: true,
   integrations: [
     react(),
     sitemap({ lastmod: new Date("2026-05-18") }),
