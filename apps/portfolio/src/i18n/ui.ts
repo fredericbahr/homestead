@@ -98,8 +98,8 @@ const de = {
   "contact.send": "Senden",
 
   "footer.binaryAlt": "Binär",
-  "footer.imprint": "Impressum",
-  "footer.privacy": "Datenschutz",
+  "footer.impressum": "Impressum",
+  "footer.datenschutz": "Datenschutz",
   "footer.legal": "Rechtliches",
 
   "theme.select": "Design auswählen",
@@ -180,8 +180,8 @@ export const ui: Record<Language, Record<UiKey, string>> = {
     "contact.send": "Send",
 
     "footer.binaryAlt": "Binary",
-    "footer.imprint": "Legal notice",
-    "footer.privacy": "Privacy",
+    "footer.impressum": "Legal notice",
+    "footer.datenschutz": "Privacy",
     "footer.legal": "Legal",
 
     "theme.select": "Select theme",

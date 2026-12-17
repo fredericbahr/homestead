@@ -30,4 +30,4 @@ This website contains links to external websites whose content I have no control
 
 ## Copyright
 
-The content and works on this website are subject to German copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require my written consent. Where content was not created by me, I respect the copyrights of third parties and mark such content accordingly. Should you nevertheless notice a copyright infringement, please let me know. As soon as I become aware of an infringement, I will remove the content concerned immediately.
+The content and works on this website are subject to German copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require my written consent. I use third-party content, such as open-source fonts and icons, under the terms of their licenses. Should you nevertheless notice a copyright infringement, please let me know. As soon as I become aware of an infringement, I will remove the content concerned immediately.

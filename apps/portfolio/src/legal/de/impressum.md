@@ -28,4 +28,4 @@ Diese Website enthält Links zu externen Websites, auf deren Inhalte ich keinen 
 
 ## Urheberrecht
 
-Die Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Soweit Inhalte nicht von mir erstellt wurden, beachte ich die Urheberrechte Dritter und kennzeichne solche Inhalte entsprechend. Solltest du dennoch auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen Hinweis. Sobald ich von einer Rechtsverletzung erfahre, entferne ich den betreffenden Inhalt umgehend.
+Die Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Inhalte Dritter, etwa Open-Source-Schriften und -Icons, nutze ich im Rahmen ihrer Lizenzen. Solltest du dennoch auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen Hinweis. Sobald ich von einer Rechtsverletzung erfahre, entferne ich den betreffenden Inhalt umgehend.

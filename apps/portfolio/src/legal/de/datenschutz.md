@@ -22,7 +22,7 @@ Diese Website wird über GitHub Pages bereitgestellt. Anbieter ist die GitHub, I
 
 Wenn du die Website aufrufst, verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit des Aufrufs, die aufgerufene Seite, die Referrer-URL sowie Angaben zu Browser und Betriebssystem. Das dient dazu, die Website auszuliefern und ihre Sicherheit und Stabilität zu gewährleisten.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Wie lange GitHub diese Daten speichert, legt GitHub fest; ich selbst habe keinen Zugriff auf die Server-Logs.
 
 Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert. Für zertifizierte Unternehmen besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Weitere Informationen findest du in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
