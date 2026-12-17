@@ -7,9 +7,9 @@ import LanguageSuggestion from "@components/language-suggestion.astro";
 import Socials from "@components/socials.astro";
 import { defaultLang, languageTags, locales, ogLocales } from "@i18n/ui";
 import { getAlternatePaths, getLangFromUrl, getTranslations } from "@i18n/utils";
+import { getOgImagePath, ogImageSize } from "@lib/og";
 import ThemeScript from "@lib/theme.astro";
 import { SEO } from "astro-seo";
-import logo from "../assets/logo.png";
 
 interface Props {
   /** Keeps the page out of search results. */
@@ -25,6 +25,7 @@ const t = getTranslations(lang);
 const { noindex = false, title = t("meta.title") } = Astro.props;
 const description = t("meta.description");
 const alternatePaths = getAlternatePaths(Astro.url);
+const ogImage = new URL(getOgImagePath(Astro.url), Astro.site).href;
 const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[l]);
 ---
 
@@ -51,7 +52,7 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
           type: "website",
           url: Astro.url,
           title,
-          image: new URL(logo.src, Astro.url).href,
+          image: ogImage,
         },
         optional: {
           description,
@@ -59,18 +60,19 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
           localeAlternate: alternateLocales,
         },
         image: {
-          url: new URL(logo.src, Astro.url).href,
-          width: logo.width,
-          height: logo.height,
+          url: ogImage,
+          width: ogImageSize.width,
+          height: ogImageSize.height,
           alt: title,
-          type: logo.format ? `image/${logo.format}` : undefined,
+          type: "image/png",
         },
       }}
       twitter={{
         card: "summary_large_image",
         title,
         description,
-        image: new URL(logo.src, Astro.url).href,
+        image: ogImage,
+        imageAlt: title,
       }}
     />
     <ThemeScript />
