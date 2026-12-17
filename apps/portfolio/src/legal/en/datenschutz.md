@@ -24,7 +24,7 @@ This website is served by GitHub Pages. The provider is GitHub, Inc., 88 Colin P
 
 When you visit the website, GitHub processes technically necessary data, in particular your IP address, the date and time of the request, the page requested, the referrer URL and details about your browser and operating system. This is needed to deliver the website and to keep it secure and stable.
 
-The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is serving the website securely and reliably.
+The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is serving the website securely and reliably. GitHub decides how long it keeps this data; I have no access to the server logs myself.
 
 Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework, for which an adequacy decision of the European Commission exists (Art. 45 GDPR). You can find more information in [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

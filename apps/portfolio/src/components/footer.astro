@@ -4,6 +4,7 @@ import Binary from "@assets/binary.svg";
 import Link from "@components/ui/link.astro";
 import Text from "@components/ui/text.astro";
 import { getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
+import { legalDocuments } from "@lib/legal";
 
 const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
@@ -18,8 +19,9 @@ const currentYear = new Date().getFullYear();
     <Image src={Binary} alt={t("footer.binaryAlt")} />
     <Text>{t("footer.rights")} </Text>
     <nav aria-label={t("footer.legal")} class="flex gap-4 md:ml-auto">
-      <Link href={translatePath("/impressum")}>{t("footer.imprint")}</Link>
-      <Link href={translatePath("/datenschutz")}>{t("footer.privacy")}</Link>
+      {legalDocuments.map((document) => (
+        <Link href={translatePath(`/${document}`)}>{t(`footer.${document}`)}</Link>
+      ))}
     </nav>
   </div>
 </footer>

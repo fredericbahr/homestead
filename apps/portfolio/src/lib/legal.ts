@@ -1,3 +1,4 @@
+// Relative import: astro.config.mjs loads this module, where the tsconfig path aliases do not resolve.
 import { getPathWithoutLang } from "../i18n/utils.ts";
 
 /** Slugs of the legal pages. Each has a Markdown file per language in `src/legal/<lang>/`. */
