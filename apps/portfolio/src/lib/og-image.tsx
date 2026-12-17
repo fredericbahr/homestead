@@ -7,6 +7,9 @@ import { type OgImage, ogImageSize } from "./og.ts";
 // The dark theme's colors from global.css, in hex because satori does not read oklch.
 const colors = { background: "#1a202c", foreground: "#fafafa", muted: "#a1a1a1", primary: "#5db568" };
 
+// Titles longer than this get the smaller font size, so they fit on one or two lines.
+const longTitleLength = 16;
+
 const require = createRequire(import.meta.url);
 
 // satori reads woff but not woff2, so these come from @fontsource rather than the Astro Fonts API.
@@ -41,7 +44,14 @@ export async function renderOgImage({ eyebrow, title, subtitle }: OgImage): Prom
       >
         <div style={{ display: "flex", fontSize: 32, color: colors.primary, letterSpacing: 2 }}>{eyebrow}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ display: "flex", fontSize: title.length > 16 ? 64 : 88, fontWeight: 700, lineHeight: 1.1 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: title.length > longTitleLength ? 64 : 88,
+              fontWeight: 700,
+              lineHeight: 1.1,
+            }}
+          >
             {title}
           </div>
           <div style={{ display: "flex", fontSize: 36, color: colors.muted }}>{subtitle}</div>

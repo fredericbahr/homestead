@@ -254,9 +254,17 @@ export const projects: (Project | null)[] = [
   null,
 ];
 
-/** Static paths for the project detail pages; the same slugs are used in every language. */
+/** Every project, without the layout placeholders. */
+export const presentedProjects = projects.filter((project): project is Project => project !== null);
+
+const slashes = /^\/+|\/+$/g;
+
+/** The project page's slug, the same in every language. */
+export function projectSlug(project: Project): string {
+  return project.url.replace(slashes, "");
+}
+
+/** Static paths for the project detail pages. */
 export function getProjectStaticPaths() {
-  return projects
-    .filter((project): project is Project => project !== null)
-    .map((project) => ({ params: { pageSlug: project.url.replace("/", "") }, props: { project } }));
+  return presentedProjects.map((project) => ({ params: { pageSlug: projectSlug(project) }, props: { project } }));
 }

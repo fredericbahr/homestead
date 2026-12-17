@@ -284,7 +284,7 @@ say "Pages must serve the branch the workflow pushes to."
 open_url "https://github.com/$PAGES_REPO/settings/pages"
 step "Build and deployment → Source: 'Deploy from a branch'."
 step "Branch: 'main', folder '/ (root)', then Save."
-note "The first deploy runs after personal-portfolio is merged into main,"
+note "The next deploy runs on the next push to main that touches the portfolio,"
 note "or by hand: Actions → Deploy portfolio → Run workflow."
 pause "Press Enter to finish."
 

@@ -7,7 +7,7 @@ npm-workspaces monorepo with the websites of Frederic Bahr's family businesses a
 - `apps/copycraft` (package `copycraft`, unscoped): Buchstabenfeder, Sina Weichlein's copywriting business. Astro.
 - `apps/office-hub` (`@homestead/office-hub`): Gabriela Bahr's bookkeeping and office services. Chakra app.
 - `apps/vital-consultant` (`@homestead/vital-consultant`): Madita Bahr's sport and health consulting. Chakra app.
-- `apps/portfolio` (`portfolio`, unscoped): Frederic Bahr's personal portfolio. Astro, German and English; see its [README](apps/portfolio/README.md).
+- `apps/portfolio` (`portfolio`, unscoped): Frederic Bahr's personal portfolio. Astro; see its [README](apps/portfolio/README.md).
 - `packages/components` (`@homestead/components`): shared components for the Chakra apps.
 - `configs/config-ts`: shared tsconfig base.
 
