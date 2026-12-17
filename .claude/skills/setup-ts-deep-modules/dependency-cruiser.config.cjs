@@ -1,4 +1,3 @@
-"use strict";
 // @ts-check
 // Deep-module enforcement for dependency-cruiser.
 //
@@ -29,7 +28,8 @@ module.exports = {
   forbidden: [
     {
       name: "entrypoint-boundary-from-app",
-      comment: "App/root code may import a package's entry points (its root files), but nothing inside its subfolders.",
+      comment:
+        "App/root code may import a package's entry points (its root files), but nothing inside its subfolders.",
       severity: "error",
       from: { pathNot: `^${R}/` }, // importer is NOT inside any package
       to: { path: PACKAGE_INTERNALS },
@@ -59,7 +59,8 @@ module.exports = {
     },
     {
       name: "tests-folder-is-private",
-      comment: "A package's tests/ folder is reachable only from tests: nothing else may import fixtures.",
+      comment:
+        "A package's tests/ folder is reachable only from tests: nothing else may import fixtures.",
       severity: "error",
       from: { pathNot: `^${R}/[^/]+/tests/` }, // importer is not itself a test
       to: { path: `^${R}/[^/]+/tests/` },
@@ -69,7 +70,7 @@ module.exports = {
       comment: "No dependency cycles. Scope to `^${R}/` if you want to allow cycles outside packages.",
       severity: "error",
       from: {},
-      to: { circular: true },
+      to: { circular: true, viaOnly: { dependencyTypesNot: ["type-only"] } },
     },
 
     // --- Layering (optional, off by default) ----------------------------------
@@ -86,6 +87,7 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
+    tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },
     enhancedResolveOptions: {
       extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
