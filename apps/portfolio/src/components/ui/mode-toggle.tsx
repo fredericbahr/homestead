@@ -1,12 +1,12 @@
-import { Button } from "@components/ui/button";
+import { Button } from "@components/ui/button.tsx";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@components/ui/dropdown-menu";
-import type { LanguageProp } from "@i18n/ui";
-import { getTranslations } from "@i18n/utils";
+} from "@components/ui/dropdown-menu.tsx";
+import type { LanguageProp } from "@i18n/ui.ts";
+import { getTranslations } from "@i18n/utils.ts";
 import { useEffect, useState } from "react";
 
 export type Theme = "light" | "dark" | "system";
@@ -14,7 +14,7 @@ export type Theme = "light" | "dark" | "system";
 export interface ModeToggleProps extends LanguageProp {}
 
 export function ModeToggle({ lang }: ModeToggleProps) {
-  const t = getTranslations(lang ?? "de");
+  const t = getTranslations(lang);
   const [theme, setThemeState] = useState<"light" | "dark" | "system">("light");
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function ModeToggle({ lang }: ModeToggleProps) {
         <Button className="hover:cursor-pointer" size="icon" variant="outline">
           <i className="ph ph-sun rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
           <i className="ph ph-moon absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Design auswählen</span>
+          <span className="sr-only">{t("theme.select")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-3xs dark:bg-gray-800">

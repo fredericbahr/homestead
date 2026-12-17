@@ -1,11 +1,12 @@
-import { Button } from "@components/ui/button";
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@components/ui/drawer/drawer";
+import { Button } from "@components/ui/button.tsx";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@components/ui/drawer/drawer.tsx";
 
 interface NavbarDrawerProps {
   children?: React.ReactNode;
+  title: string;
 }
 
-export default function NavbarDrawer({ children }: NavbarDrawerProps) {
+export default function NavbarDrawer({ children, title }: NavbarDrawerProps) {
   return (
     <Drawer modal={false}>
       <DrawerTrigger asChild>
@@ -16,7 +17,7 @@ export default function NavbarDrawer({ children }: NavbarDrawerProps) {
 
       <DrawerContent className="px-4 py-4">
         <DrawerHeader>
-          <DrawerTitle>Menü</DrawerTitle>
+          <DrawerTitle>{title}</DrawerTitle>
         </DrawerHeader>
         {children}
       </DrawerContent>

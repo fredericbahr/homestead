@@ -2,8 +2,10 @@
 import "../styles/global.css";
 import Footer from "@components/footer.astro";
 import Header from "@components/header.astro";
+import LanguageSuggestion from "@components/language-suggestion.astro";
 import Socials from "@components/socials.astro";
-import { getLangFromUrl } from "@i18n/utils";
+import { defaultLang, languageTags, locales, ogLocales } from "@i18n/ui";
+import { getAlternatePaths, getLangFromUrl, getTranslations } from "@i18n/utils";
 import ThemeScript from "@lib/theme.astro";
 import { SEO } from "astro-seo";
 import logo from "../assets/logo.png";
@@ -11,9 +13,11 @@ import logo from "../assets/logo.png";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const lang = getLangFromUrl(Astro.url);
-const title = "Portfolio | Frederic Bahr";
-const description =
-  "Portfolio von Frederic Bahr - Software Developer für skalierbare Design Systeme und innovative Anwendungen, die Nutzerprobleme lösen und Prozesse vereinfachen.";
+const t = getTranslations(lang);
+const title = t("meta.title");
+const description = t("meta.description");
+const alternatePaths = getAlternatePaths(Astro.url);
+const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[l]);
 ---
 
 <!doctype html>
@@ -23,6 +27,12 @@ const description =
     <link rel="canonical" href={canonicalURL}>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- The same page in every language -->
+    {locales.map((l) => (
+        <link href={new URL(alternatePaths[l], Astro.site)} hreflang={languageTags[l]} rel="alternate" />
+      ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths[defaultLang], Astro.site)}>
 
     <SEO
       title={title}
@@ -36,7 +46,8 @@ const description =
         },
         optional: {
           description,
-          locale: "de_DE",
+          locale: ogLocales[lang],
+          localeAlternate: alternateLocales,
         },
         image: {
           url: new URL(logo.src, Astro.url).href,
@@ -79,6 +90,7 @@ const description =
       <slot />
     </main>
     <Footer />
+    <LanguageSuggestion />
     <Socials />
   </body>
 </html>

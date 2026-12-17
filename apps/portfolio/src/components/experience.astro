@@ -21,7 +21,7 @@ const t = getTranslations(lang);
       <ExperienceCollapsible experience={experience} client:idle lang={lang} />
     ))}
 
-  <a href="/lebenslauf.pdf" download class="self-center">
+  <a href={t("experience.cvFile")} download class="self-center">
     <DencryptButton label={t("experience.cv")} client:load />
   </a>
 </Stack>

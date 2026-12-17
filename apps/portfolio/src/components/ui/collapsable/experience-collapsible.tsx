@@ -1,9 +1,10 @@
-import { Badge } from "@components/ui/badge";
-import { Button } from "@components/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@components/ui/collapsable/collapsible";
-import { Separator } from "@components/ui/separator";
-import type { LanguageProp } from "@i18n/ui";
-import type { IExperience } from "@lib/experience";
+import { Badge } from "@components/ui/badge.tsx";
+import { Button } from "@components/ui/button.tsx";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@components/ui/collapsable/collapsible.tsx";
+import { Separator } from "@components/ui/separator.tsx";
+import type { LanguageProp } from "@i18n/ui.ts";
+import { translate } from "@i18n/utils.ts";
+import type { IExperience } from "@lib/experience.ts";
 import { useState } from "react";
 import { DateRangeFormatLong } from "../date-range-format/date-range-format-long.tsx";
 import { DateRangeFormatShort } from "../date-range-format/date-range-format-short.tsx";
@@ -13,7 +14,7 @@ interface ExperienceCollapsibleProps extends LanguageProp {
   experience: IExperience;
 }
 
-export default function ExperienceCollapsible({ experience }: ExperienceCollapsibleProps) {
+export default function ExperienceCollapsible({ experience, lang }: ExperienceCollapsibleProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,7 +26,7 @@ export default function ExperienceCollapsible({ experience }: ExperienceCollapsi
         >
           <div className="flex w-full items-center">
             <div className="flex flex-1 items-center gap-1 self-center font-normal text-xs md:gap-2 md:text-lg">
-              <span className="text-balance">{experience.title}</span>
+              <span className="text-balance">{translate(experience.title, lang)}</span>
               <span className="self-center text-primary">@</span>
               <a
                 className="text-balance decoration-primary hover:text-primary"
@@ -39,11 +40,13 @@ export default function ExperienceCollapsible({ experience }: ExperienceCollapsi
               <DateRangeFormatLong
                 className="hidden md:block"
                 endDate={experience.endDate}
+                lang={lang}
                 startDate={experience.startDate}
               />
               <DateRangeFormatShort
                 className="md:hidden"
                 endDate={experience.endDate}
+                lang={lang}
                 startDate={experience.startDate}
               />
             </div>
@@ -59,7 +62,7 @@ export default function ExperienceCollapsible({ experience }: ExperienceCollapsi
           <div className="flex flex-col gap-4 md:flex-row">
             <div className="flex">
               <i className="ph ph-map-pin-line mr-1 flex flex-col justify-center" />
-              <span>{experience.location}</span>
+              <span>{translate(experience.location, lang)}</span>
             </div>
             <div className="flex">
               <i className="ph ph-link mr-1 flex flex-col justify-center" />
@@ -74,14 +77,16 @@ export default function ExperienceCollapsible({ experience }: ExperienceCollapsi
             </div>
           </div>
 
-          <List icon items={experience.description} />
+          <List icon items={experience.description[lang]} />
 
           <div className="flex flex-wrap gap-2">
-            {experience.skills.map((skill) => (
-              <Badge className="bg-gray-200 dark:bg-gray-600" key={skill} variant="secondary">
-                {skill}
-              </Badge>
-            ))}
+            {experience.skills
+              .map((skill) => translate(skill, lang))
+              .map((skill) => (
+                <Badge className="bg-gray-200 dark:bg-gray-600" key={skill} variant="secondary">
+                  {skill}
+                </Badge>
+              ))}
           </div>
         </div>
       </CollapsibleContent>
