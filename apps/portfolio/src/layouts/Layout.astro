@@ -79,6 +79,7 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
     <Font cssVariable="--font-orbitron" preload />
 
     <meta name="generator" content={Astro.generator}>
+    <slot name="head" />
   </head>
   <body class="flex flex-col gap-8 mt:gap-12">
     <Header />

@@ -1,0 +1,17 @@
+---
+import NotFoundPage from "@components/pages/not-found-page.astro";
+---
+
+<NotFoundPage>
+  <!-- Shows the address the visitor typed again, after the German 404 (pages/404.astro) handed over.
+    The block scope lets swup run the script again without redeclaring `requested`. -->
+  <script is:inline slot="head">
+    {
+      const requested = sessionStorage.getItem("not-found-request");
+      if (requested) {
+        sessionStorage.removeItem("not-found-request");
+        history.replaceState(null, "", requested);
+      }
+    }
+  </script>
+</NotFoundPage>
