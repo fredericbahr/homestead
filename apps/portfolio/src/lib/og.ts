@@ -1,7 +1,6 @@
-// Relative imports: the OG endpoint runs this at build time; keep it free of browser-only code.
-import { type Language, locales } from "../i18n/ui.ts";
-import { getLangFromUrl, getPathWithoutLang, getTranslations, translate } from "../i18n/utils.ts";
-import { type Project, projects } from "./projects.ts";
+import { type Language, locales } from "@i18n/ui.ts";
+import { getLangFromUrl, getPathWithoutLang, getTranslations, translate } from "@i18n/utils.ts";
+import { presentedProjects, projectSlug } from "@lib/projects.ts";
 
 export const ogImageSize = { width: 1200, height: 630 };
 
@@ -18,9 +17,6 @@ export interface OgImage {
 const name = "Frederic Bahr";
 const slashes = /^\/+|\/+$/g;
 
-const realProjects = projects.filter((project): project is Project => project !== null);
-const projectSlug = (project: Project) => project.url.replace(slashes, "");
-
 /** Every share image the site has: home, contact and each project, per language. */
 export function getOgImages(): OgImage[] {
   return locales.flatMap((lang) => {
@@ -30,7 +26,7 @@ export function getOgImages(): OgImage[] {
     return [
       { ...profile, slug: "index", eyebrow: "Portfolio" },
       { ...profile, slug: "contact", eyebrow: t("nav.contact") },
-      ...realProjects.map((project) => ({
+      ...presentedProjects.map((project) => ({
         lang,
         slug: projectSlug(project),
         eyebrow: t("og.project"),
@@ -41,11 +37,13 @@ export function getOgImages(): OgImage[] {
   });
 }
 
+/** Slugs that have their own image; every language has the same set. */
+const slugsWithImage = new Set(getOgImages().map((image) => image.slug));
+
 /** The share image for a page. Pages without their own image (legal, 404) use the home image. */
 export function getOgImagePath(url: URL): string {
   const lang = getLangFromUrl(url);
   const path = getPathWithoutLang(url.pathname).replace(slashes, "");
-  const hasOwnImage = path === "contact" || realProjects.some((project) => projectSlug(project) === path);
 
-  return `/og/${lang}/${hasOwnImage ? path : "index"}.png`;
+  return `/og/${lang}/${slugsWithImage.has(path) ? path : "index"}.png`;
 }
