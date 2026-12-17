@@ -18,7 +18,7 @@ const paths = getAlternatePaths(Astro.url);
 <header class="mt-2 mx-8">
   <Group align="center" spacing="0.5rem" class="justify-between">
     <a href={translatePath("/")}>
-      <Image src={logo} alt="Logo" width={32} height={32} />
+      <Image src={logo} alt="Logo" width={32} height={32} densities={[1, 2, 3]} />
     </a>
 
     <div class="hidden md:block">

@@ -32,8 +32,6 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
 <!doctype html>
 <html lang={lang}>
   <head>
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL}>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -45,6 +43,7 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
 
     <SEO
       title={title}
+      canonical={canonicalURL}
       noindex={noindex}
       description={description}
       openGraph={{
