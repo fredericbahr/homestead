@@ -1,8 +1,8 @@
 export type Language = "de" | "en";
 
-export type LanguageProp = {
+export interface LanguageProp {
   lang?: Language;
-};
+}
 
 export const languages: Record<Language, string> = {
   de: "Deutsch",

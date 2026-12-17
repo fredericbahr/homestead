@@ -1,21 +1,20 @@
 import type { LanguageProp } from "@i18n/ui";
-import { useTranslations } from "@i18n/utils";
+import { getTranslations } from "@i18n/utils";
 import clsx from "clsx";
 import type React from "react";
 
 export type ProjectBackgroundType = "none" | "lines" | "contour";
 
-export type ProjectLinks = {
+export interface ProjectLinks {
   github?: string;
   website?: string;
-};
+}
 
-interface ProjectTileProps
-  extends LanguageProp, Omit<React.HTMLAttributes<HTMLDivElement>, "lang"> {
-  title?: string;
-  url?: string;
+interface ProjectTileProps extends LanguageProp, Omit<React.HTMLAttributes<HTMLDivElement>, "lang"> {
   backgroundType?: ProjectBackgroundType;
   links?: ProjectLinks;
+  title?: string;
+  url?: string;
 }
 
 const backgroundClass = {
@@ -33,7 +32,7 @@ export const ProjectTile = ({
   className,
   ...props
 }: ProjectTileProps) => {
-  const t = useTranslations(lang);
+  const t = getTranslations(lang);
 
   return (
     <div
@@ -42,14 +41,14 @@ export const ProjectTile = ({
         "hover:z-10 hover:scale-105 hover:border-primary hover:dark:border-primary",
         "bg-white dark:bg-gray-800",
         backgroundClass[backgroundType],
-        className,
+        className
       )}
       {...props}
     >
       <div className="flex w-full flex-col">
         {title && (
           <div className="flex w-full flex-col items-start">
-            <a href={url} className="after:absolute after:inset-0 after:z-0">
+            <a className="after:absolute after:inset-0 after:z-0" href={url}>
               <span className="project-counter text-gray-500 text-sm before:block before:text-gray-500 before:content-[counter(projects,decimal-leading-zero)_'.'] group-hover:before:text-primary" />
 
               <h3 className="wrap-break-word font-semibold text-black/80 text-xl md:text-2xl lg:text-3xl dark:text-white/80">
@@ -65,6 +64,7 @@ export const ProjectTile = ({
             <a
               className="rounded-md p-2 transition hover:bg-gray-100 dark:hover:bg-gray-700"
               href={links.website}
+              rel="noopener"
               target="_blank"
               title={t("project.tooltip.website")}
             >
@@ -76,6 +76,7 @@ export const ProjectTile = ({
             <a
               className="rounded-md p-2 transition hover:bg-gray-100 dark:hover:bg-gray-700"
               href={links.github}
+              rel="noopener"
               target="_blank"
               title={t("project.tooltip.github")}
             >

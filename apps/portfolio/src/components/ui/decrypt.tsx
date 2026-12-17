@@ -2,23 +2,16 @@ import { cn } from "@lib/utils";
 import { useEffect } from "react";
 import { useDencrypt } from "use-dencrypt-effect";
 
-export type DecryptProps = {
-  keywords?: string[];
+export interface DecryptProps {
   className?: string;
-};
+  keywords?: string[];
+}
 
 const CYCLE_TIME = 4000;
 
-const DEFAULT_KEYWORDS = [
-  "Frederic Bahr",
-  "Software Developer",
-  "Web Enthusiast",
-];
+const DEFAULT_KEYWORDS = ["Frederic Bahr", "Software Developer", "Web Enthusiast"];
 
-export function Deycrpt({
-  className = "",
-  keywords = DEFAULT_KEYWORDS,
-}: DecryptProps) {
+export function Deycrpt({ className = "", keywords = DEFAULT_KEYWORDS }: DecryptProps) {
   const [dencryptText, dencrypt] = useDencrypt("Frederic Bahr");
 
   useEffect(() => {

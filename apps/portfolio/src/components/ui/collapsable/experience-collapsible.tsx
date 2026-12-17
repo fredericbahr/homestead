@@ -1,36 +1,23 @@
 import { Badge } from "@components/ui/badge";
 import { Button } from "@components/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@components/ui/collapsable/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@components/ui/collapsable/collapsible";
 import { Separator } from "@components/ui/separator";
+import type { LanguageProp } from "@i18n/ui";
 import type { IExperience } from "@lib/experience";
 import { useState } from "react";
-import { List } from "../list";
-import { DateRangeFormatLong } from "../date-range-format/date-range-format-long";
-import { DateRangeFormatShort } from "../date-range-format/date-range-format-short";
-import type { LanguageProp } from "@i18n/ui";
-import { useTranslations } from "@i18n/utils";
+import { DateRangeFormatLong } from "../date-range-format/date-range-format-long.tsx";
+import { DateRangeFormatShort } from "../date-range-format/date-range-format-short.tsx";
+import { List } from "../list.tsx";
 
 interface ExperienceCollapsibleProps extends LanguageProp {
   experience: IExperience;
 }
 
-export default function ExperienceCollapsible({
-  experience,
-  lang = "de",
-}: ExperienceCollapsibleProps) {
+export default function ExperienceCollapsible({ experience }: ExperienceCollapsibleProps) {
   const [open, setOpen] = useState(false);
-  const t = useTranslations(lang);
 
   return (
-    <Collapsible
-      className="w-full border border-black dark:border-white"
-      onOpenChange={setOpen}
-      open={open}
-    >
+    <Collapsible className="w-full border border-black dark:border-white" onOpenChange={setOpen} open={open}>
       <CollapsibleTrigger asChild>
         <Button
           className="box-border w-full rounded-none px-2 py-4 hover:cursor-pointer md:px-4 md:py-6"
@@ -51,21 +38,17 @@ export default function ExperienceCollapsible({
 
               <DateRangeFormatLong
                 className="hidden md:block"
-                startDate={experience.startDate}
                 endDate={experience.endDate}
+                startDate={experience.startDate}
               />
               <DateRangeFormatShort
                 className="md:hidden"
-                startDate={experience.startDate}
                 endDate={experience.endDate}
+                startDate={experience.startDate}
               />
             </div>
 
-            {open ? (
-              <i className="ph ph-caret-up ml-1 md:ml-2" />
-            ) : (
-              <i className="ph ph-caret-down ml-1 md:ml-2" />
-            )}
+            {open ? <i className="ph ph-caret-up ml-1 md:ml-2" /> : <i className="ph ph-caret-down ml-1 md:ml-2" />}
           </div>
         </Button>
       </CollapsibleTrigger>
@@ -95,11 +78,7 @@ export default function ExperienceCollapsible({
 
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skill) => (
-              <Badge
-                className="bg-gray-200 dark:bg-gray-600"
-                key={skill}
-                variant="secondary"
-              >
+              <Badge className="bg-gray-200 dark:bg-gray-600" key={skill} variant="secondary">
                 {skill}
               </Badge>
             ))}

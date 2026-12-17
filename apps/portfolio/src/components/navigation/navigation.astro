@@ -1,14 +1,10 @@
 ---
 import Group from "@components/ui/group.astro";
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "@i18n/utils";
+import { getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
+const t = getTranslations(lang);
+const translatePath = getTranslatedPath(lang);
 ---
 
 <nav style="counter-reset: navitem 0;">
