@@ -4,11 +4,19 @@ import { useDencrypt } from "use-dencrypt-effect";
 
 interface DencryptButtonProps {
   className?: string;
+  disabled?: boolean;
   label: string;
   onClick?: () => void;
+  type?: "button" | "submit";
 }
 
-export const DencryptButton = ({ label, className, onClick }: DencryptButtonProps) => {
+export const DencryptButton = ({
+  label,
+  className,
+  disabled = false,
+  onClick,
+  type = "button",
+}: DencryptButtonProps) => {
   const [dencryptText, dencrypt] = useDencrypt(label);
 
   useEffect(() => {
@@ -21,6 +29,7 @@ export const DencryptButton = ({ label, className, onClick }: DencryptButtonProp
         // Base Styles
         "group relative overflow-hidden px-6 py-2 font-medium text-lg transition-colors duration-300 md:px-8 md:py-3",
         "bg-primary text-primary-foreground hover:cursor-pointer hover:text-white hover:dark:text-black",
+        "disabled:pointer-events-none disabled:opacity-70",
 
         // BEFORE Element: Bottom-Left Corner
         "before:absolute before:-bottom-2.5 before:-left-2.5 before:z-30 before:content-['']",
@@ -32,10 +41,11 @@ export const DencryptButton = ({ label, className, onClick }: DencryptButtonProp
 
         className
       )}
+      disabled={disabled}
       onClick={onClick}
       onMouseEnter={() => dencrypt(label)}
       onMouseLeave={() => dencrypt(label)}
-      type="button"
+      type={type}
     >
       <span className="relative z-20">{dencryptText}</span>
 

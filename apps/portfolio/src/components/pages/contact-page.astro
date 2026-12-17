@@ -1,11 +1,9 @@
 ---
-import { DencryptButton } from "@components/ui/button-deycrpt";
+import { ContactForm } from "@components/contact-form";
 import Group from "@components/ui/group.astro";
-import { Input } from "@components/ui/input";
 import Link from "@components/ui/link.astro";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
-import { Textarea } from "@components/ui/textarea";
 import { getLangFromUrl, getTranslations } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
 
@@ -26,13 +24,7 @@ const t = getTranslations(lang);
 
     <Stack class="w-full">
       <Text>{t("contact.prompt")}</Text>
-      <form class="grid grid-cols-1 lg:grid-cols-2 grid-rows-2 gap-4 w-full h-full">
-        <Input placeholder={t("contact.name")} autoComplete="name" className="row-start-1" />
-        <Input placeholder={t("contact.email")} autoComplete="email" className="row-start-2" />
-        <Textarea placeholder={t("contact.message")} className="row-span-2" />
-      </form>
-
-      <DencryptButton label={t("contact.send")} client:load className="self-end" />
+      <ContactForm client:load lang={lang} />
     </Stack>
   </Stack>
 </Layout>
