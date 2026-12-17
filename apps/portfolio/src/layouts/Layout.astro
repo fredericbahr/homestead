@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { Font } from "astro:assets";
 import Footer from "@components/footer.astro";
 import Header from "@components/header.astro";
 import LanguageSuggestion from "@components/language-suggestion.astro";
@@ -67,13 +68,7 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
     <ThemeScript />
 
     <link rel="icon" type="image/x-icon" href="/logo.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
-      rel="stylesheet"
-      rel="preconnect"
-    >
+    <Font cssVariable="--font-orbitron" preload />
 
     <!-- Phosphor Icons -->
     <link
