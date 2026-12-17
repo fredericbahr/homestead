@@ -11,11 +11,18 @@ import ThemeScript from "@lib/theme.astro";
 import { SEO } from "astro-seo";
 import logo from "../assets/logo.png";
 
+interface Props {
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+  /** Defaults to the site title. */
+  title?: string;
+}
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
-const title = t("meta.title");
+const { noindex = false, title = t("meta.title") } = Astro.props;
 const description = t("meta.description");
 const alternatePaths = getAlternatePaths(Astro.url);
 const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[l]);
@@ -37,6 +44,7 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
 
     <SEO
       title={title}
+      noindex={noindex}
       description={description}
       openGraph={{
         basic: {
@@ -70,13 +78,6 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
     <link rel="icon" type="image/x-icon" href="/logo.ico">
     <Font cssVariable="--font-orbitron" preload />
 
-    <!-- Phosphor Icons -->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      rel="preconnect"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
-    >
     <meta name="generator" content={Astro.generator}>
   </head>
   <body class="flex flex-col gap-8 mt:gap-12">
