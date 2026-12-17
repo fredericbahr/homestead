@@ -118,7 +118,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    font-family: "Orbitron", system-ui, sans-serif;
+    font-family: var(--font-orbitron);
     scroll-behavior: smooth;
   }
   body {
