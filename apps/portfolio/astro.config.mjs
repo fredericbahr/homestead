@@ -4,7 +4,7 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import swup from "@swup/astro";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import compressor from "astro-compressor";
 import robotsTxt from "astro-robots-txt";
 import { defaultLang, languageTags, locales } from "./src/i18n/ui.ts";
@@ -28,6 +28,15 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
     },
   ],
+  env: {
+    // Optional so local builds work without a .env. The contact form shows its
+    // error message when they are missing.
+    schema: {
+      PUBLIC_EMAILJS_PUBLIC_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      PUBLIC_EMAILJS_SERVICE_ID: envField.string({ context: "client", access: "public", optional: true }),
+      PUBLIC_EMAILJS_TEMPLATE_ID: envField.string({ context: "client", access: "public", optional: true }),
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

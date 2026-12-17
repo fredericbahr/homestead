@@ -96,6 +96,13 @@ const de = {
   "contact.email": "E-Mail",
   "contact.message": "Nachricht",
   "contact.send": "Senden",
+  "contact.sending": "Wird gesendet …",
+  "contact.success": "Danke für deine Nachricht! Ich melde mich so bald wie möglich bei dir.",
+  "contact.error":
+    "Deine Nachricht konnte nicht gesendet werden. Versuch es bitte später noch einmal oder schreib mir direkt eine E-Mail.",
+  "contact.required": "Bitte fülle dieses Feld aus.",
+  "contact.invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+  "contact.honeypot": "Dieses Feld leer lassen",
 
   "footer.binaryAlt": "Binär",
   "footer.impressum": "Impressum",
@@ -178,6 +185,12 @@ export const ui: Record<Language, Record<UiKey, string>> = {
     "contact.email": "Email",
     "contact.message": "Message",
     "contact.send": "Send",
+    "contact.sending": "Sending …",
+    "contact.success": "Thanks for your message! I'll get back to you as soon as I can.",
+    "contact.error": "Your message couldn't be sent. Please try again later or email me directly.",
+    "contact.required": "Please fill in this field.",
+    "contact.invalidEmail": "Please enter a valid email address.",
+    "contact.honeypot": "Leave this field empty",
 
     "footer.binaryAlt": "Binary",
     "footer.impressum": "Legal notice",
