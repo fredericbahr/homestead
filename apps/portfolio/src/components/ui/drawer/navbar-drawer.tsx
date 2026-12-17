@@ -10,8 +10,8 @@ export default function NavbarDrawer({ children, title }: NavbarDrawerProps) {
   return (
     <Drawer modal={false}>
       <DrawerTrigger asChild>
-        <Button className="w-full rounded-none px-4 py-6 hover:cursor-pointer" variant="ghost">
-          <i className="ph ph-list" />
+        <Button aria-label={title} className="w-full rounded-none px-4 py-6 hover:cursor-pointer" variant="ghost">
+          <i aria-hidden="true" className="ph ph-list" />
         </Button>
       </DrawerTrigger>
 
