@@ -1,12 +1,12 @@
 ---
-import Text from "@components/ui/text.astro";
-import Binary from "@assets/binary.svg";
 import { Image } from "astro:assets";
+import Binary from "@assets/binary.svg";
+import Text from "@components/ui/text.astro";
 
-import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 const currentYear = new Date().getFullYear();
 ---
 

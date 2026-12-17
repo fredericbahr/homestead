@@ -20,24 +20,24 @@ const JobTitle = {
 } as const;
 
 /** shape of the experience data */
-export type IExperience = {
-  /** the title of the position */
-  title: string;
+export interface IExperience {
   /** the company */
   company: string;
   /** the companies url */
   companyUrl: string;
-  /** the start date of the experience formatted as YYYY-MM-DD*/
-  startDate: string;
+  /** description items */
+  description: string[];
   /** the end date of the experience formatted as YYYY-MM-DD or present */
   endDate: string;
   /** the location of the expereince */
   location: string;
-  /** description items */
-  description: string[];
   /** aquired skills */
   skills: string[];
-};
+  /** the start date of the experience formatted as YYYY-MM-DD*/
+  startDate: string;
+  /** the title of the position */
+  title: string;
+}
 
 export const experiences: IExperience[] = [
   {

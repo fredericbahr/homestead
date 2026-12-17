@@ -1,13 +1,12 @@
 ---
-import Group from "@components/ui/group.astro";
-import Navigation from "@components/navigation/navigation.astro";
-import MobileNavigation from "@components/navigation/mobile-navigation.astro";
-import NavbarDrawer from "@components/ui/drawer/navbar-drawer";
-import { ModeToggle } from "@components/ui/mode-toggle";
-import logo from "../assets/logo.png";
 import { Image } from "astro:assets";
-
+import MobileNavigation from "@components/navigation/mobile-navigation.astro";
+import Navigation from "@components/navigation/navigation.astro";
+import NavbarDrawer from "@components/ui/drawer/navbar-drawer";
+import Group from "@components/ui/group.astro";
+import { ModeToggle } from "@components/ui/mode-toggle";
 import { getLangFromUrl } from "@i18n/utils";
+import logo from "../assets/logo.png";
 
 const lang = getLangFromUrl(Astro.url);
 ---

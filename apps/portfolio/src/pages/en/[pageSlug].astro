@@ -5,9 +5,9 @@ import { ProjectBreadcrumb } from "@components/ui/project/project-breadcrumb";
 import { Separator } from "@components/ui/separator";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
-import { projects, type Project } from "@lib/projects";
-import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import { type Project, projects } from "@lib/projects";
 
 export function getStaticPaths() {
   return projects
@@ -26,12 +26,12 @@ export function getStaticPaths() {
 }
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 
 const { pageSlug } = Astro.params;
 
 const project: Project | null | undefined = projects.find(
-  (proj: Project | null) => proj?.url.replace("/", "") === pageSlug,
+  (proj: Project | null) => proj?.url.replace("/", "") === pageSlug
 );
 
 if (!project) {
@@ -61,8 +61,7 @@ if (!project) {
     </div>
 
     <div class="flex gap-4">
-      {
-        project.links?.website && (
+      {project.links?.website && (
           <Link
             class="flex gap-2 items-center hover:text-primary hover:no-underline"
             href={project.links.website}
@@ -70,11 +69,9 @@ if (!project) {
             <i class="ph ph-link flex" />
             <Text as="span">{t("projects.tooltip.website")}</Text>
           </Link>
-        )
-      }
+        )}
 
-      {
-        project.links?.github && (
+      {project.links?.github && (
           <Link
             class="flex gap-2 items-center hover:text-primary hover:no-underline"
             href={project.links.github}
@@ -82,8 +79,7 @@ if (!project) {
             <i class="ph ph-github-logo" />
             <Text as="span">{t("projcets.tooltip.github")}</Text>
           </Link>
-        )
-      }
+        )}
     </div>
 
     <div class="flex flex-col gap-4">

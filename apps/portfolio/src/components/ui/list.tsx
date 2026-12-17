@@ -1,7 +1,7 @@
 import type React from "react";
 
 type ListProps<T extends React.ElementType = "ul"> = {
-  items: React.ReactNode[];
+  items: string[];
   as?: T;
   icon?: boolean;
   className?: string;
@@ -21,9 +21,12 @@ export function List<T extends React.ElementType = "ul">({
   const isOrdered = Component === "ol";
 
   return (
-    <Component className={`ml-2 md:ml-4 space-y-2 text-md ${icon || isOrdered ? "" : "list-disc"} ${className}`} {...props}>
-      {items.map((item, index) => (
-        <li className={`${icon ? "flex items-start gap-2" : "ml-4"} ${itemClassName}`} key={index}>
+    <Component
+      className={`ml-2 space-y-2 text-md md:ml-4 ${icon || isOrdered ? "" : "list-disc"} ${className}`}
+      {...props}
+    >
+      {items.map((item) => (
+        <li className={`${icon ? "flex items-start gap-2" : "ml-4"} ${itemClassName}`} key={item}>
           {icon && (
             <span className="mt-1 shrink-0 text-primary">
               <i className="ph ph-terminal" />

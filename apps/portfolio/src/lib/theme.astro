@@ -2,18 +2,15 @@
   const storageAvailable = typeof localStorage !== "undefined";
 
   const getStoredTheme = () => {
-    if (!storageAvailable) return null;
+    if (!storageAvailable) {
+      return null;
+    }
     return localStorage.getItem("theme");
   };
 
-  const getSystemTheme = () =>
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+  const getSystemTheme = () => (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-  const resolveTheme = () => {
-    return getStoredTheme() ?? getSystemTheme();
-  };
+  const resolveTheme = () => getStoredTheme() ?? getSystemTheme();
 
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
@@ -21,7 +18,9 @@
   };
 
   const persistThemeOnChange = () => {
-    if (!storageAvailable) return;
+    if (!storageAvailable) {
+      return;
+    }
 
     const observer = new MutationObserver(() => {
       const isDark = document.documentElement.classList.contains("dark");

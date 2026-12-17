@@ -12,23 +12,23 @@
 
 export type ProjectBackgroundType = "none" | "lines" | "contour";
 
-export type ProjectLinks = {
+export interface ProjectLinks {
   github?: string;
   website?: string;
-};
+}
 
-export type Project = {
-  title: string;
+export interface Project {
+  backgroundType?: ProjectBackgroundType;
   description?: string;
-  url: string;
   focus: string;
-  period: string;
   goal: string;
+  links?: ProjectLinks;
+  period: string;
   realization: string;
   technologies: string[];
-  backgroundType?: ProjectBackgroundType;
-  links?: ProjectLinks;
-};
+  title: string;
+  url: string;
+}
 
 /**
  * Project data to be displayed in the projects section
@@ -38,8 +38,7 @@ export type Project = {
 export const projects: (Project | null)[] = [
   {
     title: "QR-Sight",
-    description:
-      "Erstelle digitale Infotafeln für Sehenswürdigkeiten und verbreite diese per QR-Code.",
+    description: "Erstelle digitale Infotafeln für Sehenswürdigkeiten und verbreite diese per QR-Code.",
     url: "/qr-sight",
     backgroundType: "contour",
     period: "Jul. 22 - Heute",
@@ -47,24 +46,14 @@ export const projects: (Project | null)[] = [
     realization:
       "Die QR-Sight-Anwendung wurde mit React und Mantine für das Frontend sowie Node.js und Express für das Backend entwickelt. Zur Authentifizierung und Autorisierung der Nutzer kommt Better-Auth zum Einsatz. Die Datenhaltung erfolgt in einer MongoDB-Datenbank, deren Zugriff über Prisma ORM abstrahiert wird. Die Plattform ist in zwei Bereiche unterteilt: das Studio zur Erstellung und Verwaltung von digitalen Infotafeln sowie den Viewer zur öffentlichen Anzeige der Inhalte. Der Viewer wurde mit Astro umgesetzt, um besonders schnelle Ladezeiten und eine optimale Nutzererfahrung auf mobilen Geräten zu gewährleisten. Zur Analyse des Nutzerverhaltens und zur Optimierung der Anwendung wird PostHog integriert.",
     focus: "Webentwicklung",
-    technologies: [
-      "TypeScript",
-      "React",
-      "Astro",
-      "Mantine",
-      "Tailwind CSS",
-      "Express",
-      "Prisma",
-      "MongoDB",
-    ],
+    technologies: ["TypeScript", "React", "Astro", "Mantine", "Tailwind CSS", "Express", "Prisma", "MongoDB"],
     links: {
       website: "https://qr-sight.de",
     },
   },
   {
     title: "Kirmize",
-    description:
-      "Die mobile Webanwendung für die Kirmes zur Planung von Terminen.",
+    description: "Die mobile Webanwendung für die Kirmes zur Planung von Terminen.",
     url: "/kirmize",
     backgroundType: "lines",
     period: "Apr. 22 - Heute",
@@ -72,14 +61,7 @@ export const projects: (Project | null)[] = [
       "Die Kirmize-App wurde mit React und ChakraUI entwickelt. Die Anwendung wurde als Progressive Web App (PWA) konzipiert, um eine optimale Performance und Benutzererfahrung auf verschiedenen Geräten zu gewährleisten. Die Implementierung erfolgte in enger Zusammenarbeit mit einem lokalen Vereinen, um die Anforderungen und Wünsche der Nutzer zu berücksichtigen. Zur Datenhaltung wird eine MongoDB-Datenbank verwendet, dessen Zugriff mittels Prisma ORM abstrahiert wird. Die Business-Logik der Anwedung wird in einem Express-Backend realisiert, welches die Kommunikation mit der Datenbank und die Bereitstellung der Daten für die Frontend-Anwendung übernimmt. Die Authentifizierung und Autorisierung der Nutzer erfolgt über JSON Web Tokens (JWT).",
     goal: "Die Kirmize-App wurde entwickelt, um die Organisation und Planung von Terminen von lokalen Vereinen zu erleichtern. Das Ziel war es, eine benutzerfreundliche und intuitive Anwendung zu schaffen, die es den Nutzern ermöglicht, sich über die verschiedenen Veranstaltungen zu informieren und ihre Teilnahme an den Terminen zu planen. Die App sollte eine klare Struktur und ein ansprechendes Design aufweisen, um die Nutzererfahrung zu verbessern und die Interaktion mit der Anwendung zu erleichtern. Darüber hinaus sollte die Anwendung es ermöglichen Fotos und Videos von den Veranstaltungen hochzuladen und zu teilen. Zusätzlich sollen Umfragen und Abstimmungen duchgeführt werden können, um die Meinung der Nutzer zu verschiedenen Themen zu erfassen.",
     focus: "Webentwicklung",
-    technologies: [
-      "TypeScript",
-      "React",
-      "ChakraUI",
-      "Express",
-      "Prisma",
-      "MongoDB",
-    ],
+    technologies: ["TypeScript", "React", "ChakraUI", "Express", "Prisma", "MongoDB"],
     links: {
       website: "https://kirmize.de",
     },
@@ -101,8 +83,7 @@ export const projects: (Project | null)[] = [
   },
   {
     title: "QUAtsCh Chatbot ´22",
-    description:
-      "Ein Projekt zur Entwicklung eines Chatbots für die Landesanstalt für Umwelt Baden-Württemberg.",
+    description: "Ein Projekt zur Entwicklung eines Chatbots für die Landesanstalt für Umwelt Baden-Württemberg.",
     url: "/quatsch-chatbot-2022",
     backgroundType: "contour",
     period: "Jan. 23 - Mar. 23",
@@ -129,27 +110,20 @@ export const projects: (Project | null)[] = [
     realization:
       "Um das definierte Ziel zu erreichen, wurde ein auf die Bedürfnisse von Tierarztpraxen zugeschnittenes System entwickelt, das die Speicherung von Kunden-, Tier- und Medikamentendaten ermöglicht. Die Implementierung verschiedene Suchtechniken bezieht sich auf eine erweiterte Filterung von Medikamentendaten, eine datenbankbasierte Volltextsuche und das Finden von Tieren auf Basis von Bildvergleichen. Die Einführung dieser Suchtechniken soll die Benutzerfreundlichkeit und Funktionalität des Systems im veterinärmedizinischen Bereich verbessern. In diesem Projekt lernten wir erste praktische Erfahrungen in der Datenbankgestaltung und -implementierung sowie der Nutzung von Multimediadaten in spezialisierten Anwendungen sammeln.",
     focus: "Multimedia Datenbanken, Fortgeschrittene Suchalgorithmen",
-    technologies: [
-      "TypeScript",
-      "React",
-      "Chakra UI",
-      "Express",
-      "Prisma",
-      " Postgres",
-    ],
+    technologies: ["TypeScript", "React", "Chakra UI", "Express", "Prisma", " Postgres"],
     links: {
       github: "https://github.com/fredericbahr/mmdba_tierarztpraxis",
     },
   },
   {
     title: "EA Flow Shop Optimierung",
-    description:
-      "Ein evolutionärer Algorithmus (GA) zur Optimierung von Flow-Shop Problemen.",
+    description: "Ein evolutionärer Algorithmus (GA) zur Optimierung von Flow-Shop Problemen.",
     url: "/ea-flow-shop-optimizer",
     backgroundType: "contour",
     period: "Jun. 22 - Jul. 22",
     goal: "Das Fließbandproblem ist eine klassische Optimierungsherausforderung in Operations Research und Fertigung, bei der eine Reihe von Aufgaben über eine Folge von Maschinen geplant werden müssen, wobei die Gesamtfertigstellungszeit minimiert wird. In diesem Universitätsprojekt bin ich dieses Problem angegangen, indem ich evolutionäre Algorithmen, voranging den Hillclimber und den genetischen Algorithmus, eingesetzt habe, um ihre Wirksamkeit bei der Suche nach optimalen Lösungen zu untersuchen. Das Projekt hatte zusätzlich zum Ziel, ein Rahmen für das Testen verschiedener Methoden evolutionärer Algorithmen zu spannen.",
-    realization: "Das Fließbandproblem ist eine klassische Optimierungsherausforderung in Operations Research und Fertigung, bei der eine Reihe von Aufgaben über eine Folge von Maschinen geplant werden müssen, wobei die Gesamtfertigstellungszeit minimiert wird. In diesem Universitätsprojekt bin ich dieses Problem angegangen, indem ich evolutionäre Algorithmen, voranging den Hillclimber und den genetischen Algorithmus, eingesetzt habe, um ihre Wirksamkeit bei der Suche nach optimalen Lösungen zu untersuchen. Das Projekt hatte zusätzlich zum Ziel, ein Rahmen für das Testen verschiedener Methoden evolutionärer Algorithmen zu spannen.",
+    realization:
+      "Das Fließbandproblem ist eine klassische Optimierungsherausforderung in Operations Research und Fertigung, bei der eine Reihe von Aufgaben über eine Folge von Maschinen geplant werden müssen, wobei die Gesamtfertigstellungszeit minimiert wird. In diesem Universitätsprojekt bin ich dieses Problem angegangen, indem ich evolutionäre Algorithmen, voranging den Hillclimber und den genetischen Algorithmus, eingesetzt habe, um ihre Wirksamkeit bei der Suche nach optimalen Lösungen zu untersuchen. Das Projekt hatte zusätzlich zum Ziel, ein Rahmen für das Testen verschiedener Methoden evolutionärer Algorithmen zu spannen.",
     focus: "Optimierung, Evolutionäre Algorithmen",
     technologies: ["TypeScript"],
     links: {
@@ -164,7 +138,8 @@ export const projects: (Project | null)[] = [
     backgroundType: "lines",
     period: "-",
     goal: "Das Hauptziel dieses Universitätsprojekts bestand darin, ein visuelles Verarbeitungssystem für Wetterdaten zu entwickeln, die aus XML-Dateien stammen. Dabei sollten Techniken von Dokumentenbeschreibungssprachen wie XML-Schema-Definition und XSL-Transformation verwendet werden.",
-    realization: "Das definierte Ziel wurde erreicht, indem ein XML-Schema mit XML-Schema-Definition etabliert wurde, um die Daten effektiv zu strukturieren. Anschließend habe ich die XML-Daten mithilfe eigener XSL-Transformationen transformiert, um eine HTML-Struktur zur Darstellung der Daten zu generieren. Unter Nutzung von D3.js, einer leistungsfähigen JavaScript-Bibliothek für Datenvisualisierung, habe ich eine interaktive Website erstellt, um die verarbeiteten Wetterdaten anzuzeigen. Dieses Projekt demonstrierte nicht nur die Integration von XML-Technologien zur Datenstrukturierung und Transformation, sondern zeigte auch die Fähigkeiten von D3.js bei der Erstellung dynamischer und informativer Visualisierungen im Web.",
+    realization:
+      "Das definierte Ziel wurde erreicht, indem ein XML-Schema mit XML-Schema-Definition etabliert wurde, um die Daten effektiv zu strukturieren. Anschließend habe ich die XML-Daten mithilfe eigener XSL-Transformationen transformiert, um eine HTML-Struktur zur Darstellung der Daten zu generieren. Unter Nutzung von D3.js, einer leistungsfähigen JavaScript-Bibliothek für Datenvisualisierung, habe ich eine interaktive Website erstellt, um die verarbeiteten Wetterdaten anzuzeigen. Dieses Projekt demonstrierte nicht nur die Integration von XML-Technologien zur Datenstrukturierung und Transformation, sondern zeigte auch die Fähigkeiten von D3.js bei der Erstellung dynamischer und informativer Visualisierungen im Web.",
     focus: "Data Visualization",
     technologies: ["XMl", "XML Schema Definition", "XLS Transformation", "D3.js"],
     links: {
