@@ -1,13 +1,5 @@
-import {
-  defaultLang,
-  type Language,
-  type Localized,
-  locales,
-  showDefaultLang,
-  type Translatable,
-  type UiKey,
-  ui,
-} from "./ui.ts";
+import type { UiKey } from "./translations.ts";
+import { defaultLang, type Language, type Localized, locales, showDefaultLang, type Translatable, ui } from "./ui.ts";
 
 function isLanguage(value: string | undefined): value is Language {
   return value !== undefined && (locales as string[]).includes(value);
