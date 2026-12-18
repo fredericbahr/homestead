@@ -149,6 +149,31 @@
   background-image: url("/contour-dark.svg");
 }
 
+/* A headline that links to itself, so its address can be copied from the URL bar. */
+.heading-link {
+  transition: color 200ms;
+}
+
+.heading-link:hover {
+  color: var(--primary);
+}
+
+@media (hover: hover) {
+  /* Absolute, so the "#" does not shift the headline. The empty alt text hides it from screen readers. */
+  .heading-link::after {
+    position: absolute;
+    margin-left: 0.25em;
+    color: var(--primary);
+    content: "#" / "";
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+
+  .heading-link:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+}
+
 .swup-progress-bar {
   height: 4px;
   background-color: var(--primary);

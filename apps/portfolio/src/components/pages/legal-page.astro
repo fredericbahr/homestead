@@ -23,16 +23,19 @@ if (!page) {
   throw new Error(`Missing legal page src/legal/${lang}/${document}.md`);
 }
 
-const { Content, frontmatter } = page;
+const { compiledContent, frontmatter } = page;
+// Astro gives every Markdown heading an id. Link each heading to its own.
+const html = (await compiledContent()).replace(
+  /<(h[2-6]) id="([^"]+)">(.*?)<\/\1>/gs,
+  '<$1 id="$2"><a class="heading-link" href="#$2">$3</a></$1>'
+);
 ---
 
 <Layout noindex title={`${frontmatter.title} | Frederic Bahr`}>
   <Stack spacing={8} class="lg:max-w-[75%]">
     <h1 class="text-3xl text-start font-bold">{frontmatter.title}</h1>
 
-    <article class="legal-content">
-      <Content />
-    </article>
+    <article class="legal-content" set:html={html} />
   </Stack>
 </Layout>
 
@@ -61,7 +64,7 @@ const { Content, frontmatter } = page;
     list-style: disc;
   }
 
-  .legal-content :global(a) {
+  .legal-content :global(a:not(.heading-link)) {
     text-decoration: underline;
     transition: color 200ms;
   }
