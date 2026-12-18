@@ -1,10 +1,12 @@
 ---
 export interface Props {
   class?: string;
-  id?: string;
+  /** Anchor of the section. The heading links to it. */
+  id: string;
+  title: string;
 }
 
-const { id, class: className } = Astro.props;
+const { id, title, class: className } = Astro.props;
 ---
 
 <h2
@@ -29,7 +31,7 @@ const { id, class: className } = Astro.props;
 
   <!-- Title -->
   <span class="whitespace-nowrap">
-    <slot />
+    <a class="heading-link" href={`#${id}`}>{title}</a>
   </span>
 
   <!-- Dash -->

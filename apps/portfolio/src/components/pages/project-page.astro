@@ -62,17 +62,23 @@ const title = translate(project.title, lang);
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="text-3xl font-bold">{t("projects.detail.goal")}</h2>
+      <h2 class="text-3xl font-bold scroll-mt-8" id="goal">
+        <a class="heading-link" href="#goal">{t("projects.detail.goal")}</a>
+      </h2>
       <Text>{project.goal[lang]}</Text>
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="text-3xl font-bold">{t("projects.detail.implementation")}</h2>
+      <h2 class="text-3xl font-bold scroll-mt-8" id="implementation">
+        <a class="heading-link" href="#implementation">{t("projects.detail.implementation")}</a>
+      </h2>
       <Text>{project.realization[lang]}</Text>
     </div>
 
     <div class="flex flex-col gap-4">
-      <h2 class="text-3xl font-bold">{t("projects.detail.technologies")}</h2>
+      <h2 class="text-3xl font-bold scroll-mt-8" id="technologies">
+        <a class="heading-link" href="#technologies">{t("projects.detail.technologies")}</a>
+      </h2>
 
       <div class="flex flex-wrap gap-2">
         {project.technologies.map((tech) => <Badge>{tech}</Badge>)}
@@ -81,7 +87,9 @@ const title = translate(project.title, lang);
 
     {project.screenshots && project.screenshots.length > 0 && (
         <div class="flex flex-col gap-4">
-          <h2 class="text-3xl font-bold">{t("projects.detail.screenshots")}</h2>
+          <h2 class="text-3xl font-bold scroll-mt-8" id="screenshots">
+            <a class="heading-link" href="#screenshots">{t("projects.detail.screenshots")}</a>
+          </h2>
 
           {/* Phone screenshots take one of four columns, wide ones two. */}
           <div class="grid grid-cols-2 items-start gap-6 lg:grid-cols-4">
