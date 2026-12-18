@@ -29,7 +29,7 @@ export default function ExperienceCollapsible({ experience, lang }: ExperienceCo
               <span className="text-balance">{translate(experience.title, lang)}</span>
               <span className="self-center text-primary">@</span>
               <a
-                className="inline-flex min-h-6 items-center text-balance decoration-primary hover:text-primary"
+                className="inline-flex min-h-6 items-center text-balance text-primary hover:underline"
                 href={experience.companyUrl}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -67,7 +67,7 @@ export default function ExperienceCollapsible({ experience, lang }: ExperienceCo
             <div className="flex">
               <i className="ph ph-link mr-1 flex flex-col justify-center" />
               <a
-                className="decoration-primary hover:text-primary"
+                className="text-primary hover:underline"
                 href={experience.companyUrl}
                 rel="noopener noreferrer"
                 target="_blank"

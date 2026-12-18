@@ -16,6 +16,6 @@ const translatePath = getTranslatedPath(lang);
     <p aria-hidden="true" class="text-7xl font-bold text-primary md:text-9xl">404</p>
     <h1 class="text-3xl font-bold">{t("notFound.heading")}</h1>
     <Text class="max-w-xl">{t("notFound.text")}</Text>
-    <Link class="text-lg font-semibold text-primary" href={translatePath("/")} underline> {t("notFound.home")} </Link>
+    <Link class="text-lg font-semibold" href={translatePath("/")} underline> {t("notFound.home")} </Link>
   </Stack>
 </Layout>
