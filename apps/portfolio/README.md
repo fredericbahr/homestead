@@ -18,7 +18,8 @@ npm run check                            # Biome lint and format check
 
 German is the default language and has no prefix (`/contact`); English lives under `/en` (`/en/contact`). Both languages use the same slugs.
 
-- Interface copy: `src/i18n/ui.ts`. English must define every key German does; the type enforces it.
+- Interface copy: one file per language, `src/i18n/de.ts` and `src/i18n/en.ts`. Both must define every key of the `Translations` interface in `src/i18n/translations.ts`; the type enforces it.
+- To add a language, create its file in `src/i18n` and register it in `src/i18n/ui.ts`. Type errors then point to the project and experience data that still needs translating. Not covered by types: the pages in `src/pages/<lang>/` and the legal texts in `src/legal/<lang>/`.
 - Project and experience data: `src/lib/projects.ts` and `src/lib/experience.ts`, with `{ de, en }` values where the text differs.
 - Legal texts: Markdown in `src/legal/<lang>/`. Only the German version is legally binding.
 - Each page in `src/pages/` has an English twin in `src/pages/en/` that renders the same component from `src/components/pages/`.
