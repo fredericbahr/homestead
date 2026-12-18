@@ -13,13 +13,13 @@ export const en: Translations = {
 
   "about.heading": "About me",
   "about.sectionOne":
-    "I'm Frederic Bahr, an enthusiastic software developer hailing from Leipzig, Germany. My journey into the world of web development began with a school project back in 2017, igniting a passion that has only grown since. Over time, I've honed and expanded my skills, delving deeper into the intricacies of the field. Moreover, my academic background in media informatics not only lays a strong foundation but also reinforces my expertise in the domain.",
+    "I'm Frederic Bahr, a software developer from Leipzig, Germany, focused on frontend and design systems. I got into web development through a school project in 2017, and my degree in media informatics gave me the foundation for it.",
   "about.sectionTwo":
-    "I'm particularly fascinated by the development of high-quality user interfaces that streamline processes for users through an intuitive interface. My enthusiasm for this field drives me to constantly explore new technologies and frameworks and to continue evolving. I place great emphasis on maintaining a clean and structured codebase that ensures maintainability and scalability.",
+    "At ipoque, I have a lead role in developing the internal design system: I'm responsible for migration projects and component API design, and I help shape the roadmap. I'm also leading the adoption of agentic coding in my team and contributed to a proof of concept for an agent factory.",
   "about.sectionThree":
-    "In addition to my professional work, I develop a cloud-based application in my free time for managing appointments for small local clubs based in my hometown.",
+    "In my free time, I develop two applications of my own. With QR-Sight, municipalities create digital information boards for their sights, which visitors open by scanning a QR code. With Kirmize, clubs from my home region plan their appointments and events.",
   "about.sectionFour":
-    "With a clear focus on quality and user-friendliness, I strive to develop innovative solutions that provide real value. For this, I mainly use:",
+    "I care about interfaces that need no explanation and code that is still easy to maintain years later. For this, I mainly use:",
 
   "experience.heading": "Experience",
   "experience.subheading": "My professional journey",
