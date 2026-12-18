@@ -10,13 +10,23 @@
  * See LICENSE for licensing information.
  */
 
+import qrSightStudioEditor from "@assets/projects/qr-sight/studio-editor.png";
+import qrSightStudioOverview from "@assets/projects/qr-sight/studio-overview.png";
+import qrSightStudioStatistics from "@assets/projects/qr-sight/studio-statistics.png";
+import qrSightViewer from "@assets/projects/qr-sight/viewer-sauerbrunnen.png";
 import type { Localized, Translatable } from "@i18n/ui.ts";
+import type { ImageMetadata } from "astro";
 
 export type ProjectBackgroundType = "none" | "lines" | "contour";
 
 export interface ProjectLinks {
   github?: string;
   website?: string;
+}
+
+export interface Screenshot {
+  alt: Localized;
+  image: ImageMetadata;
 }
 
 export interface Project {
@@ -27,6 +37,7 @@ export interface Project {
   links?: ProjectLinks;
   period: Localized;
   realization: Localized;
+  screenshots?: Screenshot[];
   technologies: string[];
   title: Translatable;
   /** path of the project page without language prefix, also used as its slug */
@@ -66,6 +77,36 @@ export const projects: (Project | null)[] = [
     links: {
       website: "https://qr-sight.de",
     },
+    screenshots: [
+      {
+        image: qrSightViewer,
+        alt: {
+          de: "Viewer: die öffentliche Infotafel zum Sauerbrunnen in Lütter mit Beschreibung, Text und Foto.",
+          en: "Viewer: the public information board for the Sauerbrunnen spring in Lütter, with a summary, text and a photo.",
+        },
+      },
+      {
+        image: qrSightStudioOverview,
+        alt: {
+          de: "Studio: Übersicht der veröffentlichten Seiten der Sammlung Lütter, mit Suche, Filtern und Sortierung.",
+          en: "Studio: overview of the published pages in the Lütter collection, with search, filters and sorting.",
+        },
+      },
+      {
+        image: qrSightStudioEditor,
+        alt: {
+          de: "Studio: eine Seite bearbeiten, mit Titel, Slug, Sammlung, Zusammenfassung und Rich-Text-Editor.",
+          en: "Studio: editing a page, with title, slug, collection, summary and a rich-text editor.",
+        },
+      },
+      {
+        image: qrSightStudioStatistics,
+        alt: {
+          de: "Studio: Statistiken einer Seite mit Besuchern, Aufrufen, Ladezeit und einem Besucherverlauf der letzten 90 Tage.",
+          en: "Studio: statistics for a page, with visitors, views, load time and a visitor chart for the last 90 days.",
+        },
+      },
+    ],
   },
   {
     title: "Kirmize",
