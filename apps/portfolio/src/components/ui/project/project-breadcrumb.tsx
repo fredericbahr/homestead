@@ -18,12 +18,12 @@ export function ProjectBreadcrumb({ projectTitle, lang }: ProjectBreadcrumbProps
   const translatePath = getTranslatedPath(lang);
 
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label={t("projects.breadcrumb.label")}>
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href={translatePath("/#projects")}>{t("projects.breadcrumb.home")}</BreadcrumbLink>
+          <BreadcrumbSeparator />
         </BreadcrumbItem>
-        <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbPage>{projectTitle}</BreadcrumbPage>
         </BreadcrumbItem>
