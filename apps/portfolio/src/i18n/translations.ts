@@ -57,6 +57,9 @@ export interface Translations {
   "projects.detail.technologies": string;
   "projects.detail.time-range": string;
   "projects.heading": string;
+  "projects.screenshots.next": string;
+  "projects.screenshots.previous": string;
+  "projects.screenshots.show": string;
   "projects.tab": string;
   "projects.tooltip.github": string;
   "projects.tooltip.website": string;
