@@ -219,7 +219,7 @@ export const projects: (Project | null)[] = [
       de: "Webentwicklung",
       en: "Web Development",
     },
-    technologies: ["TypeScript", "React", "ChakraUI", "Express", "Prisma", "MongoDB"],
+    technologies: ["TypeScript", "React", "Chakra UI", "Express", "Prisma", "MongoDB"],
     links: {
       website: "https://kirmize.de",
     },
@@ -257,7 +257,7 @@ export const projects: (Project | null)[] = [
     },
     technologies: ["TypeScript", "Astro", "Tailwind CSS"],
     links: {
-      github: "https://github.com/fredericbahr/portfolio",
+      github: "https://github.com/fredericbahr/homestead/tree/main/apps/portfolio",
     },
   },
   {
@@ -367,7 +367,7 @@ export const projects: (Project | null)[] = [
       de: "Multimedia Datenbanken, Fortgeschrittene Suchalgorithmen",
       en: "Multimedia Databases, Advanced Search Algorithms",
     },
-    technologies: ["TypeScript", "React", "Chakra UI", "Express", "Prisma", " Postgres"],
+    technologies: ["TypeScript", "React", "Chakra UI", "Express", "Prisma", "Postgres"],
     links: {
       github: "https://github.com/fredericbahr/mmdba_tierarztpraxis",
     },
@@ -478,7 +478,7 @@ export const projects: (Project | null)[] = [
       de: "Data Visualization",
       en: "Data Visualization",
     },
-    technologies: ["XMl", "XML Schema Definition", "XLS Transformation", "D3.js"],
+    technologies: ["XML", "XML Schema Definition", "XSL Transformations", "D3.js"],
     links: {
       github: "https://github.com/fredericbahr/dbs_weatherdata",
     },
