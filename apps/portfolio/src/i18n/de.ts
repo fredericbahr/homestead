@@ -30,6 +30,7 @@ export const de: Translations = {
   "projects.tooltip.website": "Webseite",
   "projects.tooltip.github": "GitHub",
   "projects.breadcrumb.home": "Start",
+  "projects.breadcrumb.label": "Brotkrümelnavigation",
   "projects.detail.time-range": "Zeitraum",
   "projects.detail.focus": "Fokus",
   "projects.detail.goal": "Ziel",

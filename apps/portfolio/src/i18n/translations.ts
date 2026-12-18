@@ -50,6 +50,7 @@ export interface Translations {
   "og.project": string;
   "og.role": string;
   "projects.breadcrumb.home": string;
+  "projects.breadcrumb.label": string;
   "projects.detail.focus": string;
   "projects.detail.goal": string;
   "projects.detail.implementation": string;
