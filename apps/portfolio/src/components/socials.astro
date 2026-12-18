@@ -1,5 +1,6 @@
 ---
 import Tooltip from "@components/ui/tooltip.astro";
+import { profileUrls } from "@lib/profile";
 ---
 
 <div class="md:fixed bottom-0 left-[4%] pb-8 md:pb-0">
@@ -17,7 +18,7 @@ import Tooltip from "@components/ui/tooltip.astro";
     <li>
       <div class="relative group">
         <a
-          href="https://github.com/fredericbahr"
+          href={profileUrls.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Github"
@@ -38,7 +39,7 @@ import Tooltip from "@components/ui/tooltip.astro";
     <li>
       <div class="relative group">
         <a
-          href="https://www.linkedin.com/in/frederic-bahr-446925251/"
+          href={profileUrls.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Linkedin"
