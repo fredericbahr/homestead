@@ -38,6 +38,9 @@ export default defineConfig({
     },
   },
   vite: {
+    // Astro scans every .tsx file for client dependencies, including the
+    // server-only og-image.tsx. resvg is a native binary that Vite can't bundle.
+    optimizeDeps: { exclude: ["@resvg/resvg-js"] },
     plugins: [tailwindcss()],
   },
   integrations: [
