@@ -36,6 +36,9 @@ export const de: Translations = {
   "projects.detail.implementation": "Umsetzung",
   "projects.detail.technologies": "Technologien",
   "projects.detail.screenshots": "Screenshots",
+  "projects.screenshots.previous": "Vorheriger Screenshot",
+  "projects.screenshots.next": "Nächster Screenshot",
+  "projects.screenshots.show": "Screenshot anzeigen:",
 
   "footer.developedBy": " Entwickelt von Frederic Bahr mit ",
   "footer.rights": ". Alle Rechte vorbehalten. ",

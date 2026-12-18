@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { Badge } from "@components/ui/badge";
 import Link from "@components/ui/link.astro";
 import { ProjectBreadcrumb } from "@components/ui/project/project-breadcrumb";
+import ScreenshotSlider from "@components/ui/project/screenshot-slider.astro";
 import { Separator } from "@components/ui/separator";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
@@ -86,33 +87,12 @@ const title = translate(project.title, lang);
     </div>
 
     {project.screenshots && project.screenshots.length > 0 && (
-        <div class="flex flex-col gap-4">
+        <div class="flex w-full flex-col gap-4">
           <h2 class="text-3xl font-bold scroll-mt-8" id="screenshots">
             <a class="heading-link" href="#screenshots">{t("projects.detail.screenshots")}</a>
           </h2>
 
-          {/* Phone screenshots take one of four columns, wide ones two. */}
-          <div class="grid grid-cols-2 items-start gap-6 lg:grid-cols-4">
-            {project.screenshots.map(({ image, darkImage, alt }) => {
-                const isPortrait = image.height > image.width;
-                const variants = darkImage
-                  ? [
-                      { src: image, theme: "dark:hidden" },
-                      { src: darkImage, theme: "hidden dark:block" },
-                    ]
-                  : [{ src: image, theme: "" }];
-
-                return (
-                  <div class={isPortrait ? "col-span-1" : "col-span-2"}>
-                    {variants.map(({ src, theme }) => (
-                      <a class={`block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary ${theme}`} href={src.src} rel="noopener" target="_blank">
-                        <Image alt={alt[lang]} class="h-auto w-full" sizes={isPortrait ? "(min-width: 1024px) 20vw, 45vw" : "(min-width: 1024px) 40vw, 90vw"} src={src} widths={[320, 640, 960, 1280, src.width]} />
-                      </a>
-                    ))}
-                  </div>
-                );
-              })}
-          </div>
+          <ScreenshotSlider screenshots={project.screenshots} />
         </div>
       )}
   </Stack>
