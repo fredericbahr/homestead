@@ -13,13 +13,13 @@ export const de: Translations = {
 
   "about.heading": "Über mich",
   "about.sectionOne":
-    "Ich bin Frederic Bahr, ein leidenschaftlicher Softwareentwickler aus Leipzig, Deutschland. Seit meiner ersten Berührung im Jahr 2017 während eines Schulprojektes entdeckte ich meine Leidenschaft für die Webentwicklung. Seither verbessere und vertiefe ich kontinuierlich meine Fähigkeiten und Kenntnisse. Darüberhinaus bietet mir ein akademischer Hintergrund in Medieninformatik ein solides Fundament und untermauert meine Expertise.",
+    "Ich bin Frederic Bahr, Softwareentwickler aus Leipzig mit Schwerpunkt auf Frontend und Designsystemen. Zur Webentwicklung kam ich 2017 durch ein Schulprojekt, das Fundament dafür hat mein Studium der Medieninformatik gelegt.",
   "about.sectionTwo":
-    "Besonders fasziniert bin ich von der Entwicklung hochwertiger User Interfaces, die durch eine intuitive Benutzeroberfläche Prozesse für Nutzer vereinfachen. Meine Begeisterung für dieses Feld treibt mich dazu an, stets neue Technologien und Frameworks zu erforschen und mich weiterzuentwickeln. Dabei lege ich großen Wert auf eine saubere und strukturierte Codebasis, die eine Wartbarkeit und Skalierbarkeit gewährleistet.",
+    "Bei ipoque habe ich eine leitende Rolle in der Entwicklung des internen Designsystems: Ich verantworte Migrationsprojekte und das API-Design der Komponenten und gestalte die Roadmap mit. Außerdem führe ich Agentic Coding in meinem Team ein und habe an einem Proof of Concept für eine Agent Factory mitgearbeitet.",
   "about.sectionThree":
-    "Neben meiner beruflichen Tätigkeit entwickel ich in meiner Freizeit eine cloudbasierte Anwendung zur Verwaltung von Terminen für kleine Vereine in meiner Heimat.",
+    "In meiner Freizeit entwickle ich zwei eigene Anwendungen: Mit QR-Sight erstellen Gemeinden digitale Infotafeln für ihre Sehenswürdigkeiten, die Besucher per QR-Code aufrufen. Mit Kirmize planen Vereine aus meiner Heimat ihre Termine und Veranstaltungen.",
   "about.sectionFour":
-    "Mit einem klaren Fokus auf Qualität und Benutzerfreundlichkeit strebe ich danach, innovative Lösungen zu entwickeln, die einen echten Mehrwert bieten. Dafür verwende ich meistens:",
+    "Mir sind Oberflächen wichtig, die sich ohne Erklärung bedienen lassen, und Code, der auch nach Jahren noch gut wartbar ist. Dafür verwende ich meistens:",
 
   "experience.heading": "Erfahrung",
   "experience.subheading": "Mein bisheriger Werdegang",
