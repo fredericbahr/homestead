@@ -27,6 +27,10 @@ const title = translate(project.title, lang);
     <h1 class="text-4xl text-primary font-bold">{title}</h1>
     <p class="text-lg">{project.description[lang]}</p>
 
+    {project.hero && (
+        <Image alt={project.hero.alt[lang]} class="aspect-[2/1] w-full rounded-lg object-cover" fetchpriority="high" loading="eager" sizes="(min-width: 768px) 80vw, 90vw" src={project.hero.image} widths={[640, 960, 1280, 1920]} />
+      )}
+
     <Separator className="border-primary border-2" />
 
     <div class="flex gap-8">
@@ -79,12 +83,27 @@ const title = translate(project.title, lang);
         <div class="flex flex-col gap-4">
           <h2 class="text-3xl font-bold">{t("projects.detail.screenshots")}</h2>
 
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {project.screenshots.map(({ image, alt }) => (
-                <a class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary" href={image.src} rel="noopener" target="_blank">
-                  <Image alt={alt[lang]} class="h-auto w-full" sizes="(min-width: 1024px) 40vw, 90vw" src={image} widths={[640, 960, 1280, image.width]} />
-                </a>
-              ))}
+          {/* Phone screenshots take one of four columns, wide ones two. */}
+          <div class="grid grid-cols-2 items-start gap-6 lg:grid-cols-4">
+            {project.screenshots.map(({ image, darkImage, alt }) => {
+                const isPortrait = image.height > image.width;
+                const variants = darkImage
+                  ? [
+                      { src: image, theme: "dark:hidden" },
+                      { src: darkImage, theme: "hidden dark:block" },
+                    ]
+                  : [{ src: image, theme: "" }];
+
+                return (
+                  <div class={isPortrait ? "col-span-1" : "col-span-2"}>
+                    {variants.map(({ src, theme }) => (
+                      <a class={`block overflow-hidden rounded-lg border border-border transition-colors hover:border-primary ${theme}`} href={src.src} rel="noopener" target="_blank">
+                        <Image alt={alt[lang]} class="h-auto w-full" sizes={isPortrait ? "(min-width: 1024px) 20vw, 45vw" : "(min-width: 1024px) 40vw, 90vw"} src={src} widths={[320, 640, 960, 1280, src.width]} />
+                      </a>
+                    ))}
+                  </div>
+                );
+              })}
           </div>
         </div>
       )}
