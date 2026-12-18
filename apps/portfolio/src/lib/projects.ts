@@ -10,10 +10,34 @@
  * See LICENSE for licensing information.
  */
 
+import eaFlowShopHero from "@assets/projects/ea-flow-shop/flow-shop-hero.jpg";
+import eaFlowShopScreenshot from "@assets/projects/ea-flow-shop/screenshot-1.png";
+import kirmizeAppointmentsDark from "@assets/projects/kirmize/appointments-dark-bordeaux.jpg";
+import kirmizeAppointmentsLight from "@assets/projects/kirmize/appointments-light-bordeaux.jpg";
+import kirmizeHeroDark from "@assets/projects/kirmize/hero-dark-bordeaux.jpg";
+import kirmizeHeroLight from "@assets/projects/kirmize/hero-light-bordeaux.jpg";
+import kirmizeHero from "@assets/projects/kirmize/heroImage.png";
+import kirmizePhotosDark from "@assets/projects/kirmize/photos-dark-bordeaux.jpg";
+import kirmizePhotosLight from "@assets/projects/kirmize/photos-light-bordeaux.jpg";
+import kirmizeSurveysDark from "@assets/projects/kirmize/surveys-dark-bordeaux.jpg";
+import kirmizeSurveysLight from "@assets/projects/kirmize/surveys-light-bordeaux.jpg";
+import mmdbHero from "@assets/projects/mmdb-veteran/mmdb-veteran-hero.jpg";
+import mmdbScreenshot1 from "@assets/projects/mmdb-veteran/screenshot-1.png";
+import mmdbScreenshot2 from "@assets/projects/mmdb-veteran/screenshot-2.png";
+import mmdbScreenshot3 from "@assets/projects/mmdb-veteran/screenshot-3.png";
+import mmdbScreenshot4 from "@assets/projects/mmdb-veteran/screenshot-4.png";
+import mmdbScreenshot5 from "@assets/projects/mmdb-veteran/screenshot-5.png";
+import mmdbScreenshot6 from "@assets/projects/mmdb-veteran/screenshot-6.png";
+import portfolioHero from "@assets/projects/portfolio/portfolio-hero.jpg";
+import qrSightStudioOld from "@assets/projects/qr-sight/studio.webp";
 import qrSightStudioEditor from "@assets/projects/qr-sight/studio-editor.png";
 import qrSightStudioOverview from "@assets/projects/qr-sight/studio-overview.png";
 import qrSightStudioStatistics from "@assets/projects/qr-sight/studio-statistics.png";
 import qrSightViewer from "@assets/projects/qr-sight/viewer-sauerbrunnen.png";
+import weatherScreenshot1 from "@assets/projects/weather-data/screenshot-1.png";
+import weatherScreenshot2 from "@assets/projects/weather-data/screenshot-2.png";
+import weatherScreenshot3 from "@assets/projects/weather-data/screenshot-3.png";
+import weatherHero from "@assets/projects/weather-data/weather-data-hero.jpg";
 import type { Localized, Translatable } from "@i18n/ui.ts";
 import type { ImageMetadata } from "astro";
 
@@ -24,9 +48,14 @@ export interface ProjectLinks {
   website?: string;
 }
 
-export interface Screenshot {
+export interface ProjectImage {
   alt: Localized;
   image: ImageMetadata;
+}
+
+export interface Screenshot extends ProjectImage {
+  /** Shown instead of `image` in the dark theme. */
+  darkImage?: ImageMetadata;
 }
 
 export interface Project {
@@ -34,6 +63,8 @@ export interface Project {
   description: Localized;
   focus: Localized;
   goal: Localized;
+  /** Wide image at the top of the project page. */
+  hero?: ProjectImage;
   links?: ProjectLinks;
   period: Localized;
   realization: Localized;
@@ -56,6 +87,13 @@ export const projects: (Project | null)[] = [
       en: "Create digital information boards for points of interest and share them via QR code.",
     },
     url: "/qr-sight",
+    hero: {
+      image: qrSightStudioOld,
+      alt: {
+        de: "Das QR-Sight-Studio mit den zuletzt bearbeiteten und neu erstellten Seiten.",
+        en: "The QR-Sight Studio with recently edited and newly created pages.",
+      },
+    },
     backgroundType: "contour",
     period: {
       de: "Jul. 22 - Heute",
@@ -115,6 +153,47 @@ export const projects: (Project | null)[] = [
       en: "The mobile web app for planning events of the local fair.",
     },
     url: "/kirmize",
+    hero: {
+      image: kirmizeHero,
+      alt: {
+        de: "Die Kirmize-Startseite: „Organisiere deine Kirmes-Saison in einer einzigen App!“ neben einem Smartphone mit dem Terminkalender.",
+        en: "The Kirmize landing page: “Organise your fair season in a single app!” next to a phone showing the calendar.",
+      },
+    },
+    screenshots: [
+      {
+        image: kirmizeHeroLight,
+        darkImage: kirmizeHeroDark,
+        alt: {
+          de: "Termine: Kalender für Februar 2024 und die nächsten Termine mit Zu- und Absagen.",
+          en: "Appointments: the February 2024 calendar and upcoming appointments with acceptances and declines.",
+        },
+      },
+      {
+        image: kirmizeAppointmentsLight,
+        darkImage: kirmizeAppointmentsDark,
+        alt: {
+          de: "Terminübersicht der Kirmes Neuhof mit Ort, Zeit, Fahrer und Teilnehmern.",
+          en: "Appointment details for the Neuhof fair with place, time, drivers and participants.",
+        },
+      },
+      {
+        image: kirmizePhotosLight,
+        darkImage: kirmizePhotosDark,
+        alt: {
+          de: "Fotos: Sammlungen wie „Kirmesfahrt 2023“ und die neuesten Fotos.",
+          en: "Photos: collections such as “Kirmesfahrt 2023” and the latest photos.",
+        },
+      },
+      {
+        image: kirmizeSurveysLight,
+        darkImage: kirmizeSurveysDark,
+        alt: {
+          de: "Umfrageübersicht: „Soll nach Weyhers ein Bus fahren?“ mit dem Ergebnis der Abstimmung.",
+          en: "Survey details: “Should a bus go to Weyhers?” with the voting result.",
+        },
+      },
+    ],
     backgroundType: "lines",
     period: {
       de: "Apr. 22 - Heute",
@@ -144,6 +223,13 @@ export const projects: (Project | null)[] = [
       en: "Implementation of my personal portfolio website.",
     },
     url: "/personal-portfolio",
+    hero: {
+      image: portfolioHero,
+      alt: {
+        de: "Eine Ausstellungshalle mit großformatigen Bildern an weißen Wänden.",
+        en: "An exhibition hall with large pictures on white walls.",
+      },
+    },
     backgroundType: "none",
     period: {
       de: "Mar. 24 - Heute",
@@ -205,6 +291,57 @@ export const projects: (Project | null)[] = [
       en: "Software that uses a multimedia database in a veterinary practice.",
     },
     url: "/multimedia-database-veterinary-practice",
+    hero: {
+      image: mmdbHero,
+      alt: {
+        de: "Ein Tierarzt untersucht einen Hund, dessen Besitzerin danebensteht.",
+        en: "A vet examines a dog while its owner stands beside it.",
+      },
+    },
+    screenshots: [
+      {
+        image: mmdbScreenshot1,
+        alt: {
+          de: "Behandlungen: Liste mit Datum, Diagnose, Kosten, Kunde und Tier.",
+          en: "Treatments: a list with date, diagnosis, costs, customer and animal.",
+        },
+      },
+      {
+        image: mmdbScreenshot2,
+        alt: {
+          de: "Behandlung suchen: verknüpfte Filter nach Datum, Diagnose, Kosten und Kunde.",
+          en: "Search treatments: combined filters for date, diagnosis, costs and customer.",
+        },
+      },
+      {
+        image: mmdbScreenshot3,
+        alt: {
+          de: "Behandlung suchen per Bild: ein hochgeladenes Hundefoto mit einstellbarer Ähnlichkeit.",
+          en: "Search treatments by image: an uploaded dog photo with an adjustable similarity.",
+        },
+      },
+      {
+        image: mmdbScreenshot4,
+        alt: {
+          de: "Tier anlegen: Schritt 1 von 4, Tierdaten mit Name, Geburtsdatum und Gewicht.",
+          en: "Add an animal: step 1 of 4, animal data with name, date of birth and weight.",
+        },
+      },
+      {
+        image: mmdbScreenshot5,
+        alt: {
+          de: "Medikamentensuche mit Stichwörtern und den Suchergebnissen Permethrin und Angocin.",
+          en: "Medication search with keywords and the results Permethrin and Angocin.",
+        },
+      },
+      {
+        image: mmdbScreenshot6,
+        alt: {
+          de: "Besitzer anlegen: Formular mit Name, Adresse und Telefonnummer.",
+          en: "Add an owner: a form with name, address and phone number.",
+        },
+      },
+    ],
     backgroundType: "none",
     period: {
       de: "Mai. 22 - Jul. 22",
@@ -237,6 +374,22 @@ export const projects: (Project | null)[] = [
       en: "An evolutionary algorithm (GA) for optimizing flow shop problems.",
     },
     url: "/ea-flow-shop-optimizer",
+    hero: {
+      image: eaFlowShopHero,
+      alt: {
+        de: "Eine Werkhalle mit Maschinen und einem Arbeiter.",
+        en: "A workshop with machines and a worker.",
+      },
+    },
+    screenshots: [
+      {
+        image: eaFlowShopScreenshot,
+        alt: {
+          de: "Der genetische Algorithmus im Editor, daneben das Diagramm der besten Lösung je Generation.",
+          en: "The genetic algorithm in the editor, next to a chart of the best solution per generation.",
+        },
+      },
+    ],
     backgroundType: "contour",
     period: {
       de: "Jun. 22 - Jul. 22",
@@ -270,6 +423,36 @@ export const projects: (Project | null)[] = [
       en: "A project for visualizing weather data from an XML file.",
     },
     url: "/xml-weather-visualization",
+    hero: {
+      image: weatherHero,
+      alt: {
+        de: "Ein Gewitter mit Blitzen über einem See bei Sonnenuntergang.",
+        en: "A thunderstorm with lightning over a lake at sunset.",
+      },
+    },
+    screenshots: [
+      {
+        image: weatherScreenshot1,
+        alt: {
+          de: "Auswertung Wetterdaten 2018: Stationsdaten, Extremwerte und Diagramme zu Temperatur, Sonnenstrahlung und Niederschlag.",
+          en: "Weather data 2018: station data, extremes and charts for temperature, solar radiation and precipitation.",
+        },
+      },
+      {
+        image: weatherScreenshot2,
+        alt: {
+          de: "Mobile Ansicht: Stationsdaten und Extremwerte.",
+          en: "Mobile view: station data and extremes.",
+        },
+      },
+      {
+        image: weatherScreenshot3,
+        alt: {
+          de: "Mobile Ansicht: Diagramme zu Temperatur, Niederschlag und Sonnenstrahlung.",
+          en: "Mobile view: charts for temperature, precipitation and solar radiation.",
+        },
+      },
+    ],
     backgroundType: "lines",
     period: {
       de: "-",
