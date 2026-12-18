@@ -23,21 +23,6 @@ const JobTitle = {
 
 const leipzig: Localized = { de: "Leipzig, Deutschland", en: "Leipzig, Germany" };
 
-const ipoqueCoreTeam: Localized<string[]> = {
-  de: [
-    "Entwicklung von UI-Logik im Core-Team",
-    "Implementierung und Wartung von Komponenten für ein internes Designsystem",
-    "Implementierung von Features in einer Micro Frontend Architektur",
-    "Implementierung von Plugins für IDEs zur Unterstützung einer domänenspezifischen Sprache",
-  ],
-  en: [
-    "Development of UI logic in the core team",
-    "Implementation and maintenance of components for an internal design system",
-    "Implementation of features in a micro frontend architecture",
-    "Implementation of IDE plugins supporting a domain-specific language",
-  ],
-};
-
 /** shape of the experience data */
 export interface IExperience {
   /** the company */
@@ -66,8 +51,32 @@ export const experiences: IExperience[] = [
     startDate: "2024-12-01",
     endDate: "present",
     location: leipzig,
-    description: ipoqueCoreTeam,
-    skills: ["TypeScript", "Micro Frontends", "Web Components", "Lit", "React", "Angular"],
+    description: {
+      de: [
+        "Mitarbeit an einem Proof of Concept zur Umsetzung einer Agent Factory",
+        "Federführende Einführung von Agentic Coding und den zugehörigen Workflows im Team",
+        "Leitende Rolle in der Entwicklung des internen Designsystems: Verantwortung für Migrationsprojekte und das API-Design der Komponenten sowie Mitgestaltung der Roadmap",
+        "Entwicklung von UI-Logik und Features in einer Micro Frontend Architektur",
+        "Implementierung von Plugins für IDEs zur Unterstützung einer domänenspezifischen Sprache",
+      ],
+      en: [
+        "Contribution to a proof of concept for implementing an agent factory",
+        "Leading the adoption of agentic coding and its workflows within the team",
+        "Lead role in the development of the internal design system, with responsibility for migration projects and component API design, and involvement in shaping its roadmap",
+        "Development of UI logic and features in a micro frontend architecture",
+        "Implementation of IDE plugins supporting a domain-specific language",
+      ],
+    },
+    skills: [
+      "Agentic Coding",
+      "TypeScript",
+      "Micro Frontends",
+      "Design System",
+      "Web Components",
+      "Lit",
+      "React",
+      "Angular",
+    ],
   },
   {
     title: JobTitle.JuniorSoftwareDeveloper,
@@ -76,7 +85,20 @@ export const experiences: IExperience[] = [
     startDate: "2024-02-01",
     endDate: "2024-11-30",
     location: leipzig,
-    description: ipoqueCoreTeam,
+    description: {
+      de: [
+        "Entwicklung von UI-Logik im Core-Team",
+        "Implementierung und Wartung von Komponenten für ein internes Designsystem",
+        "Implementierung von Features in einer Micro Frontend Architektur",
+        "Implementierung von Plugins für IDEs zur Unterstützung einer domänenspezifischen Sprache",
+      ],
+      en: [
+        "Development of UI logic in the core team",
+        "Implementation and maintenance of components for an internal design system",
+        "Implementation of features in a micro frontend architecture",
+        "Implementation of IDE plugins supporting a domain-specific language",
+      ],
+    },
     skills: ["TypeScript", "Micro Frontends", "Web Components", "Lit", "React", "Angular"],
   },
   {
