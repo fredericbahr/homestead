@@ -48,14 +48,14 @@ const title = translate(project.title, lang);
 
     <div class="flex gap-4">
       {project.links?.website && (
-          <Link class="flex gap-2 items-center hover:text-primary hover:no-underline" href={project.links.website}>
+          <Link class="flex gap-2 items-center" href={project.links.website}>
             <i class="ph ph-link flex" />
             <Text as="span">{t("projects.tooltip.website")}</Text>
           </Link>
         )}
 
       {project.links?.github && (
-          <Link class="flex gap-2 items-center hover:text-primary hover:no-underline" href={project.links.github}>
+          <Link class="flex gap-2 items-center" href={project.links.github}>
             <i class="ph ph-github-logo" />
             <Text as="span">{t("projects.tooltip.github")}</Text>
           </Link>

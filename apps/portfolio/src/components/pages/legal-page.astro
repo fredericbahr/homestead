@@ -65,11 +65,11 @@ const html = (await compiledContent()).replace(
   }
 
   .legal-content :global(a:not(.heading-link)) {
+    color: var(--primary);
     text-decoration: underline;
-    transition: color 200ms;
   }
 
-  .legal-content :global(a:hover) {
-    color: var(--primary);
+  .legal-content :global(a:not(.heading-link):hover) {
+    text-decoration: none;
   }
 </style>
