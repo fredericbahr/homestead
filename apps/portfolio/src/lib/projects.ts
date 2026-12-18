@@ -29,8 +29,9 @@ import mmdbScreenshot4 from "@assets/projects/mmdb-veteran/screenshot-4.png";
 import mmdbScreenshot5 from "@assets/projects/mmdb-veteran/screenshot-5.png";
 import mmdbScreenshot6 from "@assets/projects/mmdb-veteran/screenshot-6.png";
 import portfolioHero from "@assets/projects/portfolio/portfolio-hero.jpg";
-import qrSightStudioOld from "@assets/projects/qr-sight/studio.webp";
+import qrSightLandingPage from "@assets/projects/qr-sight/landing-page.png";
 import qrSightStudioEditor from "@assets/projects/qr-sight/studio-editor.png";
+import qrSightStudioHome from "@assets/projects/qr-sight/studio-home.webp";
 import qrSightStudioOverview from "@assets/projects/qr-sight/studio-overview.png";
 import qrSightStudioStatistics from "@assets/projects/qr-sight/studio-statistics.png";
 import qrSightViewer from "@assets/projects/qr-sight/viewer-sauerbrunnen.png";
@@ -88,10 +89,10 @@ export const projects: (Project | null)[] = [
     },
     url: "/qr-sight",
     hero: {
-      image: qrSightStudioOld,
+      image: qrSightLandingPage,
       alt: {
-        de: "Das QR-Sight-Studio mit den zuletzt bearbeiteten und neu erstellten Seiten.",
-        en: "The QR-Sight Studio with recently edited and newly created pages.",
+        de: "Die QR-Sight-Startseite: „Jede Sehenswürdigkeit hat eine Geschichte – machen Sie sie digital erlebbar.“ neben einem Smartphone mit einer Infoseite.",
+        en: "The QR-Sight landing page, with a German headline saying that every sight has a story, next to a smartphone showing an information page.",
       },
     },
     backgroundType: "contour",
@@ -121,6 +122,13 @@ export const projects: (Project | null)[] = [
         alt: {
           de: "Viewer: die öffentliche Infotafel zum Sauerbrunnen in Lütter mit Beschreibung, Text und Foto.",
           en: "Viewer: the public information board for the Sauerbrunnen spring in Lütter, with a summary, text and a photo.",
+        },
+      },
+      {
+        image: qrSightStudioHome,
+        alt: {
+          de: "Studio: Startseite mit den zuletzt bearbeiteten und neu erstellten Seiten.",
+          en: "Studio: home page with recently edited and newly created pages.",
         },
       },
       {
