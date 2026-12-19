@@ -1,10 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { Deycrpt } from "@components/ui/decrypt";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
 import { getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
-import portrait from "../assets/portrait.jpg";
 import { DencryptButton } from "./ui/button-deycrpt";
 
 const lang = getLangFromUrl(Astro.url);
@@ -27,8 +25,4 @@ const translatePath = getTranslatedPath(lang);
       <DencryptButton className="self-center lg:self-start" label={t("hero.contact")} client:load />
     </a>
   </Stack>
-
-  <div class="lg:min-w-100 self-center">
-    <Image class="w-70 h-auto object-contain rounded-xl" src={portrait} alt={t("hero.portraitAlt")} />
-  </div>
 </div>

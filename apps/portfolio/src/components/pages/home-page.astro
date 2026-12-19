@@ -8,7 +8,7 @@ import { getLangFromUrl } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
 import { getProfileSchema } from "@lib/profile";
 
-const schema = await getProfileSchema(getLangFromUrl(Astro.url), Astro.url);
+const schema = getProfileSchema(getLangFromUrl(Astro.url), Astro.url);
 ---
 
 <Layout>

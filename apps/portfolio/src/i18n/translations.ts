@@ -33,7 +33,6 @@ export interface Translations {
   "hero.contact": string;
   "hero.description": string;
   "hero.intro": string;
-  "hero.portraitAlt": string;
   "language.dismiss": string;
   "language.select": string;
   "language.suggestion": string;
