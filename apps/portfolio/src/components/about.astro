@@ -3,6 +3,7 @@ import Heading from "@components/ui/heading.astro";
 import { List } from "@components/ui/list";
 import Stack from "@components/ui/stack.astro";
 import Text from "@components/ui/text.astro";
+import TextWithLinks from "@components/ui/text-with-links.astro";
 
 import { getLangFromUrl, getTranslations } from "@i18n/utils";
 
@@ -17,7 +18,7 @@ const t = getTranslations(lang);
 
   <Text> {t("about.sectionTwo")} </Text>
 
-  <Text> {t("about.sectionThree")} </Text>
+  <TextWithLinks text={t("about.sectionThree")} />
 
   <Text> {t("about.sectionFour")} </Text>
 

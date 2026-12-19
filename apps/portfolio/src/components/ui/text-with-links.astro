@@ -1,0 +1,23 @@
+---
+import Text from "@components/ui/text.astro";
+import { getLangFromUrl, getTranslatedPath } from "@i18n/utils";
+
+interface Props {
+  /** Copy with links to pages of this site, written as `[label](/path)`. */
+  text: string;
+}
+
+const { text } = Astro.props;
+const translatePath = getTranslatedPath(getLangFromUrl(Astro.url));
+
+// Plain <a>: Link pads its label with spaces, which would show before a comma.
+// The capture groups make split() return: text, label, path, text, label, path, …, text.
+const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/);
+const segments = parts.flatMap((part, index) =>
+  index % 3 === 0 ? [{ text: part, label: parts[index + 1], path: parts[index + 2] }] : []
+);
+---
+
+<Text>
+  {segments.map(({ text: plain, label, path }) => <>{plain}{path && <a class="text-primary underline hover:no-underline" href={translatePath(path)}>{label}</a>}</>)}
+</Text>

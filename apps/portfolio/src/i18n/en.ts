@@ -17,7 +17,7 @@ export const en: Translations = {
   "about.sectionTwo":
     "At ipoque, I have a lead role in developing the internal design system: I'm responsible for migration projects and component API design, and I help shape the roadmap. I'm also leading the adoption of agentic coding in my team and contributed to a proof of concept for an agent factory.",
   "about.sectionThree":
-    "In my free time, I develop two applications of my own. With QR-Sight, municipalities create digital information boards for their sights, which visitors open by scanning a QR code. With Kirmize, clubs from my home region plan their appointments and events.",
+    "In my free time, I develop two applications of my own. With [QR-Sight](/qr-sight), municipalities create digital information boards for their sights, which visitors open by scanning a QR code. With [Kirmize](/kirmize), clubs from my home region plan their appointments and events.",
   "about.sectionFour":
     "I care about interfaces that need no explanation and code that is still easy to maintain years later. For this, I mainly use:",
 
