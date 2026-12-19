@@ -38,6 +38,14 @@ What a Projekt set out to achieve.
 **Umsetzung** (implementation):
 How a Projekt was built.
 
+### Chatbot
+
+**Chatbot** (chatbot):
+The scripted chat offered on the home and project pages. It is not an AI: it speaks about Frederic in the third person and answers a fixed set of Fragen.
+
+**Frage** (question):
+One of the questions a visitor can pick in the Chatbot.
+
 ### Contact
 
 **Nachricht** (message):

@@ -12,15 +12,15 @@ export const ProjectTabs = ({ lang }: ProjectTabsProps) => {
 
   return (
     <Tabs className="w-full [counter-reset:projects]" defaultValue="selection">
-      <TabsList className="mx-auto w-100" variant="line">
-        <TabsTrigger asChild value="selection2">
+      <TabsList className="mx-auto w-100 max-w-full" variant="line">
+        <TabsTrigger asChild className="min-w-0" value="selection2">
           <span />
         </TabsTrigger>
         <TabsTrigger value="selection">{t("projects.tab").toUpperCase()}</TabsTrigger>
-        <TabsTrigger asChild value="selection3">
+        <TabsTrigger asChild className="min-w-0" value="selection3">
           <span />
         </TabsTrigger>
-        <TabsTrigger asChild value="selection4">
+        <TabsTrigger asChild className="min-w-0" value="selection4">
           <span />
         </TabsTrigger>
       </TabsList>

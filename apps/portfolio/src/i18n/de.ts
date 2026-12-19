@@ -57,6 +57,13 @@ export const de: Translations = {
   "experience.cvFile": "/lebenslauf.pdf",
   "experience.present": "Heute",
 
+  "chatbot.close": "Chatbot schließen",
+  "chatbot.open": "Chatbot öffnen",
+  "chatbot.restart": "Von vorne beginnen",
+  "chatbot.subtitle": "Such dir eine Frage aus!",
+  "chatbot.title": "Chatbot",
+  "chatbot.you": "Du:",
+
   "contact.heading": "Komm mit mir ins Gespräch - Ich bin nur eine Nachricht entfernt!",
   "contact.intro":
     "Für eine gute Unterhaltung bin ich immer zu haben, sei es über ein Projekt, ein Jobangebot oder einfach nur, um Hallo zu sagen. Zögere nicht, mich über das Kontaktformular oder direkt per E-Mail zu erreichen.",
