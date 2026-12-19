@@ -1,5 +1,3 @@
-import { getImage } from "astro:assets";
-import portrait from "@assets/portrait.jpg";
 import { type Language, languageTags } from "@i18n/ui.ts";
 import { translate } from "@i18n/utils.ts";
 import { experiences } from "@lib/experience.ts";
@@ -10,8 +8,7 @@ export const profileUrls = {
 };
 
 /** schema.org data that tells search engines who the home page is about. */
-export async function getProfileSchema(lang: Language, url: URL) {
-  const image = await getImage({ src: portrait, width: 640 });
+export function getProfileSchema(lang: Language, url: URL) {
   const currentJob = experiences.find((experience) => experience.endDate === "present");
 
   return {
@@ -25,7 +22,6 @@ export async function getProfileSchema(lang: Language, url: URL) {
       "@id": new URL("/#person", url).href,
       name: "Frederic Bahr",
       url: new URL("/", url).href,
-      image: new URL(image.src, url).href,
       address: { "@type": "PostalAddress", addressLocality: "Leipzig", addressCountry: "DE" },
       sameAs: Object.values(profileUrls),
       ...(currentJob && {

@@ -54,8 +54,6 @@ export const de: Translations = {
 
   "nav.menu": "Menü",
 
-  "hero.portraitAlt": "Portrait von Frederic Bahr.",
-
   "experience.cvFile": "/lebenslauf.pdf",
   "experience.present": "Heute",
 
