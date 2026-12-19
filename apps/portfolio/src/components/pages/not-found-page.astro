@@ -1,0 +1,21 @@
+---
+import Link from "@components/ui/link.astro";
+import Stack from "@components/ui/stack.astro";
+import Text from "@components/ui/text.astro";
+import { getLangFromUrl, getTranslatedPath, getTranslations } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+const translatePath = getTranslatedPath(lang);
+---
+
+<Layout noindex title={`${t("notFound.heading")} | Frederic Bahr`}>
+  <slot name="head" slot="head" />
+  <Stack align="center" class="py-16 text-center" spacing={8}>
+    <p aria-hidden="true" class="text-7xl font-bold text-primary md:text-9xl">404</p>
+    <h1 class="text-3xl font-bold">{t("notFound.heading")}</h1>
+    <Text class="max-w-xl">{t("notFound.text")}</Text>
+    <Link class="text-lg font-semibold" href={translatePath("/")} underline> {t("notFound.home")} </Link>
+  </Stack>
+</Layout>

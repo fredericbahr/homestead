@@ -1,0 +1,16 @@
+---
+import Heading from "@components/ui/heading.astro";
+import { ProjectTabs } from "@components/ui/project/project-tabs";
+import Stack from "@components/ui/stack.astro";
+
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+---
+
+<Stack spacing={8} class="w-full">
+  <Heading class="mb-4" id="projects" title={t("projects.heading")} />
+
+  <ProjectTabs lang={lang} />
+</Stack>

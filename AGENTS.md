@@ -1,12 +1,13 @@
 # Homestead
 
-npm-workspaces monorepo with the websites of Frederic Bahr's family businesses. Code is in English. Site copy is in German.
+npm-workspaces monorepo with the websites of Frederic Bahr's family businesses and his own portfolio. Code is in English. Site copy is in German; the portfolio is in German and English.
 
 ## Workspaces
 
 - `apps/copycraft` (package `copycraft`, unscoped): Buchstabenfeder, Sina Weichlein's copywriting business. Astro.
 - `apps/office-hub` (`@homestead/office-hub`): Gabriela Bahr's bookkeeping and office services. Chakra app.
 - `apps/vital-consultant` (`@homestead/vital-consultant`): Madita Bahr's sport and health consulting. Chakra app.
+- `apps/portfolio` (`portfolio`, unscoped): Frederic Bahr's personal portfolio. Astro; see its [README](apps/portfolio/README.md).
 - `packages/components` (`@homestead/components`): shared components for the Chakra apps.
 - `configs/config-ts`: shared tsconfig base.
 
@@ -14,7 +15,7 @@ Each app has a `GLOSSARY.md` of its business terms, listed in [GLOSSARY-MAP.md](
 
 ## Deployment
 
-Netlify deploys all three sites automatically on every push to `main`. A push to `main` is a release. Work on a branch, and push or merge to `main` only when the user asks.
+Netlify deploys copycraft, office-hub and vital-consultant automatically on every push to `main`. A GitHub Actions workflow deploys the portfolio to GitHub Pages when a push to `main` touches it. A push to `main` is a release. Work on a branch, and push or merge to `main` only when the user asks.
 
 ## Tooling
 

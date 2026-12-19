@@ -1,0 +1,30 @@
+---
+import { ContactForm } from "@components/contact-form";
+import Group from "@components/ui/group.astro";
+import Link from "@components/ui/link.astro";
+import Stack from "@components/ui/stack.astro";
+import Text from "@components/ui/text.astro";
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+---
+
+<Layout>
+  <Stack spacing={18}>
+    <h1 class="text-3xl text-start font-bold">{t("contact.heading")}</h1>
+
+    <Text class="lg:max-w-[65%]">{t("contact.intro")}</Text>
+
+    <Group>
+      <i class="ph ph-envelope-simple text-xl"></i>
+      <Link href="mailto:fredericbahr1@gmail.com">fredericbahr1@gmail.com</Link>
+    </Group>
+
+    <Stack class="w-full">
+      <Text>{t("contact.prompt")}</Text>
+      <ContactForm client:load lang={lang} />
+    </Stack>
+  </Stack>
+</Layout>

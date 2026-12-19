@@ -37,8 +37,8 @@
   },
   "overrides": [
     {
-      // copycraft imports through tsconfig path aliases (@assets/*, @components/*, ...), which this rule reads as packages.
-      "includes": ["apps/copycraft/**"],
+      // copycraft and portfolio import through tsconfig path aliases (@assets/*, @components/*, ...), which this rule reads as packages.
+      "includes": ["apps/copycraft/**", "apps/portfolio/**"],
       "linter": {
         "rules": { "correctness": { "noUndeclaredDependencies": "off" } }
       }

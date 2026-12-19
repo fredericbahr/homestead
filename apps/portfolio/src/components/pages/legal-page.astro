@@ -1,0 +1,75 @@
+---
+import Stack from "@components/ui/stack.astro";
+import { getLangFromUrl } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+import type { LegalDocument } from "@lib/legal";
+import type { MarkdownInstance } from "astro";
+
+interface Props {
+  document: LegalDocument;
+}
+
+interface LegalFrontmatter {
+  title: string;
+}
+
+const { document } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+
+const pages = import.meta.glob<MarkdownInstance<LegalFrontmatter>>("../../legal/*/*.md", { eager: true });
+const page = pages[`../../legal/${lang}/${document}.md`];
+
+if (!page) {
+  throw new Error(`Missing legal page src/legal/${lang}/${document}.md`);
+}
+
+const { compiledContent, frontmatter } = page;
+// Astro gives every Markdown heading an id. Link each heading to its own.
+const html = (await compiledContent()).replace(
+  /<(h[2-6]) id="([^"]+)">(.*?)<\/\1>/gs,
+  '<$1 id="$2"><a class="heading-link" href="#$2">$3</a></$1>'
+);
+---
+
+<Layout noindex title={`${frontmatter.title} | Frederic Bahr`}>
+  <Stack spacing={8} class="lg:max-w-[75%]">
+    <h1 class="text-3xl text-start font-bold">{frontmatter.title}</h1>
+
+    <article class="legal-content" set:html={html} />
+  </Stack>
+</Layout>
+
+<style>
+  .legal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-content :global(h2) {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .legal-content :global(h3) {
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+
+  .legal-content :global(ul) {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  .legal-content :global(a:not(.heading-link)) {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .legal-content :global(a:not(.heading-link):hover) {
+    text-decoration: none;
+  }
+</style>

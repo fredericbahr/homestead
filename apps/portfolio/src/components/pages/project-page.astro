@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { Badge } from "@components/ui/badge";
+import Link from "@components/ui/link.astro";
+import { ProjectBreadcrumb } from "@components/ui/project/project-breadcrumb";
+import ScreenshotSlider from "@components/ui/project/screenshot-slider.astro";
+import { Separator } from "@components/ui/separator";
+import Stack from "@components/ui/stack.astro";
+import Text from "@components/ui/text.astro";
+import { getLangFromUrl, getTranslations, translate } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+import type { Project } from "@lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+const title = translate(project.title, lang);
+---
+
+<Layout>
+  <Stack spacing={8} class="w-full">
+    <ProjectBreadcrumb projectTitle={title} lang={lang} />
+
+    <h1 class="text-4xl text-primary font-bold">{title}</h1>
+    <p class="text-lg">{project.description[lang]}</p>
+
+    {project.hero && (
+        <Image alt={project.hero.alt[lang]} class="aspect-[2/1] w-full rounded-lg object-cover" fetchpriority="high" loading="eager" sizes="(min-width: 768px) 80vw, 90vw" src={project.hero.image} widths={[640, 960, 1280, 1920]} />
+      )}
+
+    <Separator className="border-primary border-2" />
+
+    <div class="flex gap-8">
+      <div class="flex flex-col">
+        <Text class="font-semibold">{t("projects.detail.time-range")}</Text>
+        <span class="text-sm">{project.period[lang]}</span>
+      </div>
+
+      <div class="flex flex-col">
+        <Text class="font-semibold">{t("projects.detail.focus")}</Text>
+        <Text as="span" class="text-sm">{project.focus[lang]}</Text>
+      </div>
+    </div>
+
+    <div class="flex gap-4">
+      {project.links?.website && (
+          <Link class="flex gap-2 items-center" href={project.links.website}>
+            <i class="ph ph-link flex" />
+            <Text as="span">{t("projects.tooltip.website")}</Text>
+          </Link>
+        )}
+
+      {project.links?.github && (
+          <Link class="flex gap-2 items-center" href={project.links.github}>
+            <i class="ph ph-github-logo" />
+            <Text as="span">{t("projects.tooltip.github")}</Text>
+          </Link>
+        )}
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h2 class="text-3xl font-bold scroll-mt-8" id="goal">
+        <a class="heading-link" href="#goal">{t("projects.detail.goal")}</a>
+      </h2>
+      <Text>{project.goal[lang]}</Text>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h2 class="text-3xl font-bold scroll-mt-8" id="implementation">
+        <a class="heading-link" href="#implementation">{t("projects.detail.implementation")}</a>
+      </h2>
+      <Text>{project.realization[lang]}</Text>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h2 class="text-3xl font-bold scroll-mt-8" id="technologies">
+        <a class="heading-link" href="#technologies">{t("projects.detail.technologies")}</a>
+      </h2>
+
+      <div class="flex flex-wrap gap-2">
+        {project.technologies.map((tech) => <Badge>{tech}</Badge>)}
+      </div>
+    </div>
+
+    {project.screenshots && project.screenshots.length > 0 && (
+        <div class="flex w-full flex-col gap-4">
+          <h2 class="text-3xl font-bold scroll-mt-8" id="screenshots">
+            <a class="heading-link" href="#screenshots">{t("projects.detail.screenshots")}</a>
+          </h2>
+
+          <ScreenshotSlider screenshots={project.screenshots} />
+        </div>
+      )}
+  </Stack>
+</Layout>

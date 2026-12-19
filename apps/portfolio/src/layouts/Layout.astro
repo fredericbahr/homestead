@@ -1,0 +1,103 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Footer from "@components/footer.astro";
+import Header from "@components/header.astro";
+import LanguageSuggestion from "@components/language-suggestion.astro";
+import Socials from "@components/socials.astro";
+import { defaultLang, languageTags, locales, ogLocales } from "@i18n/ui";
+import { getAlternatePaths, getLangFromUrl, getTranslations } from "@i18n/utils";
+import { getOgImagePath, ogImageSize } from "@lib/og";
+import ThemeScript from "@lib/theme.astro";
+import { SEO } from "astro-seo";
+
+interface Props {
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+  /** Defaults to the site title. */
+  title?: string;
+}
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+const { noindex = false, title = t("meta.title") } = Astro.props;
+const description = t("meta.description");
+const alternatePaths = getAlternatePaths(Astro.url);
+const ogImage = new URL(getOgImagePath(Astro.url), Astro.site).href;
+const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[l]);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- The same page in every language -->
+    {locales.map((l) => (
+        <link href={new URL(alternatePaths[l], Astro.site)} hreflang={languageTags[l]} rel="alternate" />
+      ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths[defaultLang], Astro.site)}>
+
+    <SEO
+      title={title}
+      canonical={canonicalURL}
+      noindex={noindex}
+      description={description}
+      openGraph={{
+        basic: {
+          type: "website",
+          url: Astro.url,
+          title,
+          image: ogImage,
+        },
+        optional: {
+          description,
+          locale: ogLocales[lang],
+          localeAlternate: alternateLocales,
+        },
+        image: {
+          url: ogImage,
+          width: ogImageSize.width,
+          height: ogImageSize.height,
+          alt: title,
+          type: "image/png",
+        },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        title,
+        description,
+        image: ogImage,
+        imageAlt: title,
+      }}
+    />
+    <ThemeScript />
+
+    <link rel="icon" type="image/x-icon" href="/logo.ico">
+    <Font cssVariable="--font-orbitron" preload />
+
+    <meta name="generator" content={Astro.generator}>
+    <slot name="head" />
+  </head>
+  <body class="flex flex-col gap-8 mt:gap-12">
+    <Header />
+    <main class="max-w-[90%] md:max-w-[80%] mx-auto">
+      <slot />
+    </main>
+    <Footer />
+    <LanguageSuggestion />
+    <Socials />
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+</style>

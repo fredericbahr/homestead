@@ -1,0 +1,39 @@
+---
+import Heading from "@components/ui/heading.astro";
+import { List } from "@components/ui/list";
+import Stack from "@components/ui/stack.astro";
+import Text from "@components/ui/text.astro";
+
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+---
+
+<Stack spacing={4}>
+  <Heading class="mb-4" id="about" title={t("about.heading")} />
+
+  <Text> {t("about.sectionOne")} </Text>
+
+  <Text> {t("about.sectionTwo")} </Text>
+
+  <Text> {t("about.sectionThree")} </Text>
+
+  <Text> {t("about.sectionFour")} </Text>
+
+  <List
+    icon
+    className="grid grid-cols-2 gap-x-4"
+    items={[
+      "TypeScript",
+      "React",
+      "Web Components",
+      "Node.js",
+      "Express",
+      "Jest",
+      "Playwright",
+      "Lit",
+      "Astro",
+    ]}
+  />
+</Stack>

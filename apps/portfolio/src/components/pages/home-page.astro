@@ -1,0 +1,22 @@
+---
+import About from "@components/about.astro";
+import Experience from "@components/experience.astro";
+import Hero from "@components/hero.astro";
+import Projects from "@components/projects.astro";
+import Stack from "@components/ui/stack.astro";
+import { getLangFromUrl } from "@i18n/utils";
+import Layout from "@layouts/Layout.astro";
+import { getProfileSchema } from "@lib/profile";
+
+const schema = await getProfileSchema(getLangFromUrl(Astro.url), Astro.url);
+---
+
+<Layout>
+  <script is:inline set:html={JSON.stringify(schema)} slot="head" type="application/ld+json" />
+  <Stack spacing={18}>
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+  </Stack>
+</Layout>

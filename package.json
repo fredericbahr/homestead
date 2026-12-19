@@ -13,6 +13,7 @@
   },
   "name": "homestead",
   "scripts": {
+    "init": "npm ci && npm run build",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "clean": "rm -rf dist node_modules",
@@ -45,11 +46,11 @@
   },
   "homepage": "https://github.com/fredericbahr/homestead#readme",
   "volta": {
-    "node": "24.15.0"
+    "node": "24.24.0"
   },
   "engines": {
-    "node": "24.15.0",
-    "npm": "11.12.1"
+    "node": "24.24.0",
+    "npm": "11.21.3"
   },
-  "packageManager": "npm@11.12.1"
+  "packageManager": "npm@11.21.3"
 }

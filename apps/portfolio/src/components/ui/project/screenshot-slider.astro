@@ -1,0 +1,157 @@
+---
+import { Image } from "astro:assets";
+import { buttonVariants } from "@components/ui/button";
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
+import type { Screenshot } from "@lib/projects";
+import { cn } from "@lib/utils";
+
+interface Props {
+  screenshots: Screenshot[];
+}
+
+const { screenshots } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+const hasControls = screenshots.length > 1;
+// Keeps the arrows close to the image when every screenshot is from a phone.
+const isPhoneOnly = screenshots.every(({ image }) => image.height > image.width);
+const arrowClass = cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "cursor-pointer");
+---
+
+<screenshot-slider class="flex w-full flex-col gap-4">
+  <div
+    class:list={["mx-auto grid w-full items-center gap-2 md:gap-8", isPhoneOnly && "max-w-md", hasControls && "grid-cols-[auto_minmax(0,1fr)_auto]"]}
+  >
+    {hasControls && (
+        <button aria-label={t("projects.screenshots.previous")} class={arrowClass} data-previous type="button">
+          <i aria-hidden="true" class="ph ph-caret-left" />
+        </button>
+      )}
+
+    <ul class="relative flex snap-x snap-mandatory items-center overflow-x-auto [scrollbar-width:none]" data-track>
+      {screenshots.map(({ image, darkImage, alt }) => {
+          const isPortrait = image.height > image.width;
+          const variants = darkImage
+            ? [
+                { src: image, theme: "dark:hidden" },
+                { src: darkImage, theme: "hidden dark:block" },
+              ]
+            : [{ src: image, theme: "" }];
+
+          return (
+            <li class="flex w-full shrink-0 snap-center snap-always justify-center">
+              {variants.map(({ src, theme }) => (
+                <a class={`block w-full overflow-hidden rounded-lg border border-border transition-colors hover:border-primary ${isPortrait ? "max-w-62.5" : "max-w-3xl"} ${theme}`} data-screenshot href={src.src} rel="noopener" target="_blank">
+                  <Image alt={alt[lang]} class="h-auto w-full" draggable="false" sizes={isPortrait ? "250px" : "(min-width: 1024px) 768px, 80vw"} src={src} widths={[320, 640, 960, 1280, src.width]} />
+                </a>
+              ))}
+            </li>
+          );
+        })}
+    </ul>
+
+    {hasControls && (
+        <button aria-label={t("projects.screenshots.next")} class={arrowClass} data-next type="button">
+          <i aria-hidden="true" class="ph ph-caret-right" />
+        </button>
+      )}
+  </div>
+
+  {hasControls && (
+      <div class="flex justify-center gap-1">
+        {screenshots.map((_, index) => (
+          <button
+            aria-current={index === 0 ? "true" : undefined}
+            aria-label={`${t("projects.screenshots.show")} ${index + 1}`}
+            class="group cursor-pointer px-1.5 py-2.5"
+            data-indicator
+            type="button"
+          >
+            <span class="block h-1 w-4 bg-foreground/25 transition-all group-hover:scale-120 group-aria-[current=true]:bg-primary" />
+          </button>
+        ))}
+      </div>
+    )}
+</screenshot-slider>
+
+<script>
+  class ScreenshotSlider extends HTMLElement {
+    private index = 0;
+    private indicators: HTMLElement[] = [];
+    private track: HTMLElement | null = null;
+
+    connectedCallback() {
+      this.track = this.querySelector<HTMLElement>("[data-track]");
+      this.indicators = [...this.querySelectorAll<HTMLElement>("[data-indicator]")];
+
+      this.querySelector("[data-previous]")?.addEventListener("click", () => this.show(this.index - 1));
+      this.querySelector("[data-next]")?.addEventListener("click", () => this.show(this.index + 1));
+
+      for (const [index, indicator] of this.indicators.entries()) {
+        indicator.addEventListener("click", () => this.show(index));
+      }
+
+      for (const link of this.querySelectorAll<HTMLElement>("[data-screenshot]")) {
+        link.addEventListener("click", (event) => this.toggleFullscreen(event, link));
+      }
+
+      // Swiping scrolls the track natively, so the scroll position decides which indicator is active.
+      this.track?.addEventListener("scroll", () => this.syncIndicators(), { passive: true });
+    }
+
+    /** Wraps around at both ends. */
+    private show(index: number) {
+      if (!this.track) {
+        return;
+      }
+
+      const count = this.indicators.length;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      this.track.scrollTo({
+        left: ((index + count) % count) * this.track.clientWidth,
+        behavior: reduceMotion ? "instant" : "smooth",
+      });
+    }
+
+    private syncIndicators() {
+      if (!this.track?.clientWidth) {
+        return;
+      }
+
+      this.index = Math.round(this.track.scrollLeft / this.track.clientWidth);
+
+      for (const [index, indicator] of this.indicators.entries()) {
+        if (index === this.index) {
+          indicator.setAttribute("aria-current", "true");
+        } else {
+          indicator.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    /** Without fullscreen support (iPhone) or with a modifier key, the link opens the image in a new tab. */
+    private toggleFullscreen(event: MouseEvent, link: HTMLElement) {
+      const image = link.querySelector("img");
+
+      if (!(image && document.fullscreenEnabled) || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+        return;
+      }
+
+      // Lets the browser pick a file large enough for the whole screen.
+      image.sizes = "100vw";
+      image.requestFullscreen();
+    }
+  }
+
+  if (!customElements.get("screenshot-slider")) {
+    customElements.define("screenshot-slider", ScreenshotSlider);
+  }
+</script>

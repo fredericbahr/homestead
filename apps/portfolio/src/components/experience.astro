@@ -1,0 +1,27 @@
+---
+import ExperienceCollapsible from "@components/ui/collapsable/experience-collapsible";
+import Heading from "@components/ui/heading.astro";
+import Stack from "@components/ui/stack.astro";
+import { getLangFromUrl, getTranslations } from "@i18n/utils";
+import { experiences } from "@lib/experience";
+import { DencryptButton } from "./ui/button-deycrpt";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+---
+
+<Stack spacing={8} class="w-full">
+  <Heading class="mb-2 md:mb-4" id="experience" title={t("experience.heading")} />
+
+  <h3 class="w-full font-bold text-lg md:text-xl text-center">
+    {t("experience.subheading")}
+  </h3>
+
+  {experiences.map((experience) => (
+      <ExperienceCollapsible experience={experience} client:idle lang={lang} />
+    ))}
+
+  <a href={t("experience.cvFile")} download class="self-center">
+    <DencryptButton label={t("experience.cv")} client:load />
+  </a>
+</Stack>
