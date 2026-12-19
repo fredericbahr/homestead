@@ -18,10 +18,10 @@ const currentYear = new Date().getFullYear();
     <Text> {t("footer.developedBy")} </Text>
     <Image src={Binary} alt={t("footer.binaryAlt")} />
     <Text>{t("footer.rights")} </Text>
-    <nav aria-label={t("footer.legal")} class="flex gap-4 md:ml-auto">
-      {legalDocuments.map((document) => (
-        <Link href={translatePath(`/${document}`)}>{t(`footer.${document}`)}</Link>
-      ))}
-    </nav>
   </div>
+  <nav aria-label={t("footer.legal")} class="flex justify-center gap-4 md:ml-auto">
+    {legalDocuments.map((document) => (
+      <Link href={translatePath(`/${document}`)}>{t(`footer.${document}`)}</Link>
+    ))}
+  </nav>
 </footer>
