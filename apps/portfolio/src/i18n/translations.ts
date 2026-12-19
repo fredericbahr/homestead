@@ -3,6 +3,7 @@ export interface Translations {
   "about.heading": string;
   "about.sectionFour": string;
   "about.sectionOne": string;
+  /** May contain links to pages of this site: `[label](/path)`, without a language prefix. */
   "about.sectionThree": string;
   "about.sectionTwo": string;
   "contact.email": string;
