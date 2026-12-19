@@ -6,6 +6,12 @@ export interface Translations {
   /** May contain links to pages of this site: `[label](/path)`, without a language prefix. */
   "about.sectionThree": string;
   "about.sectionTwo": string;
+  "chatbot.close": string;
+  "chatbot.open": string;
+  "chatbot.restart": string;
+  "chatbot.subtitle": string;
+  "chatbot.title": string;
+  "chatbot.you": string;
   "contact.email": string;
   "contact.error": string;
   "contact.heading": string;

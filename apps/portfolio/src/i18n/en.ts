@@ -57,6 +57,13 @@ export const en: Translations = {
   "experience.cvFile": "/cv.pdf",
   "experience.present": "Present",
 
+  "chatbot.close": "Close the chatbot",
+  "chatbot.open": "Open the chatbot",
+  "chatbot.restart": "Start over",
+  "chatbot.subtitle": "Pick a question!",
+  "chatbot.title": "Chatbot",
+  "chatbot.you": "You:",
+
   "contact.heading": "Let's talk - I'm just a message away!",
   "contact.intro":
     "I'm always up for a good conversation, whether it's about a project, a job offer or just to say hello. Don't hesitate to reach out through the contact form or directly by email.",

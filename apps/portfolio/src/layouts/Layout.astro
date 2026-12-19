@@ -1,12 +1,14 @@
 ---
 import "../styles/global.css";
 import { Font } from "astro:assets";
+import { Chatbot } from "@components/chatbot/chatbot";
 import Footer from "@components/footer.astro";
 import Header from "@components/header.astro";
 import LanguageSuggestion from "@components/language-suggestion.astro";
 import Socials from "@components/socials.astro";
 import { defaultLang, languageTags, locales, ogLocales } from "@i18n/ui";
 import { getAlternatePaths, getLangFromUrl, getTranslations } from "@i18n/utils";
+import { getPublicFileSize } from "@lib/file-size";
 import { getOgImagePath, ogImageSize } from "@lib/og";
 import ThemeScript from "@lib/theme.astro";
 import { SEO } from "astro-seo";
@@ -90,6 +92,12 @@ const alternateLocales = locales.filter((l) => l !== lang).map((l) => ogLocales[
     <Footer />
     <LanguageSuggestion />
     <Socials />
+    <Chatbot
+      client:idle
+      cvSize={getPublicFileSize(t("experience.cvFile"))}
+      lang={lang}
+      initialPathname={Astro.url.pathname}
+    />
   </body>
 </html>
 
